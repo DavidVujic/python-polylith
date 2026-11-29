@@ -7,8 +7,7 @@ Have a look at the [documentation](https://davidvujic.github.io/python-polylith-
 You will find installation, setup, usage guides and more.
 
 ### Not a uv user?
-Have a look at the [documentation](https://davidvujic.github.io/python-polylith-docs/).
-There you will find guides for setup, migration, packaging, available commands, code examples and more
+In the [documentation](https://davidvujic.github.io/python-polylith-docs/)  you will find guides for setup, migration, packaging, available commands, code examples and more
 for _Poetry_, _Hatch_, _PDM_, _Pixi_, _Maturin_ and others.
 
 ## Quick Start for uv users
