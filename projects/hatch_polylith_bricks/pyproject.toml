@@ -5,7 +5,7 @@ description = "Hatch build hook plugin for Polylith"
 authors = [{ name = "David Vujic" }]
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10,<4"
+requires-python = ">=3.10"
 dependencies = [
     "tomlkit>=0,<1",
     "hatchling>=1,<2",

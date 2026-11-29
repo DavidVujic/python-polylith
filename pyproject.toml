@@ -5,7 +5,7 @@ description = "A Python Polylith repo adding tooling support for the Polylith Ar
 authors = [{ name = "David Vujic" }]
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10,<4"
+requires-python = ">=3.10"
 dependencies = [
     "poetry>=2",
     "tomlkit>=0,<1",
@@ -33,6 +33,10 @@ Documentation = "https://davidvujic.github.io/python-polylith-docs"
 
 [project.scripts]
 poly = "polylith.cli.core:app"
+
+# Poetry itself is incompatible with having no upper bound.
+[tool.poetry.dependencies]
+python = ">=3.10,<4"
 
 [tool.poetry]
 packages = [
