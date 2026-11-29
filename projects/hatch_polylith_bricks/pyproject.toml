@@ -1,6 +1,6 @@
 [project]
 name = "hatch-polylith-bricks"
-version = "1.5.8"
+version = "1.6.0"
 description = "Hatch build hook plugin for Polylith"
 authors = [{ name = "David Vujic" }]
 readme = "README.md"
