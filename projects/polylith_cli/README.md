@@ -1,6 +1,6 @@
 # Python tooling for Polylith
 
-A command line interface that adds tooling support for the Polylith Architecture in Python.
+A command line interface that adds tooling support for the Polylith Architecture in Python, that you can use with your favorite Packaging & Dependency management tool.
 
 ## Documentation
 Have a look at the [documentation](https://davidvujic.github.io/python-polylith-docs/).
