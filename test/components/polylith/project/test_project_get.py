@@ -43,6 +43,15 @@ requires = ["pdm-backend"]
 build-backend = "pdm.backend"
 """
 
+uv_toml = """\
+[project]
+name = "unit-test"
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+"""
+
 unknown_toml = """\
 [project]
 name = "unit-test"
@@ -109,6 +118,14 @@ def test_get_project_template_returns_pdm_template():
     res = get.guess_project_template(data)
 
     assert 'requires = ["pdm-backend", "pdm-polylith-bricks"]' in res
+
+
+def test_get_project_template_returns_uv_template():
+    data = tomlkit.loads(uv_toml)
+
+    res = get.guess_project_template(data)
+
+    assert 'build-backend = "uv_build"' in res
 
 
 def test_get_project_template_for_unknown_raise_error():
