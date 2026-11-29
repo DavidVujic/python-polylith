@@ -7,7 +7,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 dependencies = [
-    "poetry",
+    "poetry>=2",
     "tomlkit",
     "rich",
     "cleo",
@@ -20,6 +20,10 @@ Documentation = "https://davidvujic.github.io/python-polylith-docs"
 
 [project.entry-points."poetry.application.plugin"]
 poetry-polylith-plugin = "polylith.poetry_plugin:PolylithPlugin"
+
+# Poetry itself is incompatible with having no upper bound.
+[tool.poetry.dependencies]
+python = ">=3.10,<4"
 
 [tool.poetry]
 packages = [

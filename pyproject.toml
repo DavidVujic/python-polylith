@@ -7,7 +7,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 dependencies = [
-    "poetry",
+    "poetry>=2",
     "tomlkit",
     "rich",
     "cleo",
