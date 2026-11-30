@@ -99,6 +99,17 @@ requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 """
 
+poetry_pep_621_project_data = """\
+[project]
+name = "unit-test"
+
+[tool.poetry]
+packages = [{include = "hello/first", from = "bases"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+"""
 
 hatchling_build_system = """\
 [build-system]
@@ -127,6 +138,16 @@ hatch_specific_project_data = """\
 
 def test_generate_updated_poetry_project():
     data = tomlkit.parse(poetry_project_data)
+
+    updated = update.generate_updated_project(data, packages[1:])
+
+    res = parse(updated)["tool"]["poetry"]["packages"]
+
+    assert res == packages
+
+
+def test_generate_updated_poetry_pep_621_project():
+    data = tomlkit.parse(poetry_pep_621_project_data)
 
     updated = update.generate_updated_project(data, packages[1:])
 

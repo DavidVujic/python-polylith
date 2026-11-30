@@ -100,6 +100,24 @@ def generate_updated_poetry_project(data: TOMLDocument, packages: List[dict]) ->
     return tomlkit.dumps(copy)
 
 
+def has_bricks_in_poetry_package_section(data: TOMLDocument) -> bool:
+    copy = copy_toml_data(data)
+
+    packages = copy.get("tool", {}).get("poetry", {}).get("packages", {})
+
+    return any(p.get("from") in {"bases", "components"} for p in packages)
+
+
+def is_poetry_with_pep_621_format_and_bricks_in_packages_section(
+    data: TOMLDocument,
+) -> bool:
+    return (
+        repo.is_poetry(data)
+        and repo.is_pep_621_ready(data)
+        and has_bricks_in_poetry_package_section(data)
+    )
+
+
 def generate_updated_project(
     data: TOMLDocument, packages: List[dict]
 ) -> Union[str, None]:
@@ -107,6 +125,9 @@ def generate_updated_project(
 
     if repo.is_hatch(data):
         return generate_updated_hatch_project(data, bricks_to_add)
+
+    if is_poetry_with_pep_621_format_and_bricks_in_packages_section(data):
+        return generate_updated_poetry_project(data, packages)
 
     if repo.is_pep_621_ready(data):
         return generate_updated_pep_621_project(data, bricks_to_add)
