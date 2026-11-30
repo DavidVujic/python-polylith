@@ -108,6 +108,11 @@ def generate_updated_project(
     if repo.is_hatch(data):
         return generate_updated_hatch_project(data, bricks_to_add)
 
+    copy = copy_toml_data(data)
+
+    if repo.is_poetry_with_pep_621_format_and_bricks_in_packages_section(copy):
+        return generate_updated_poetry_project(data, packages)
+
     if repo.is_pep_621_ready(data):
         return generate_updated_pep_621_project(data, bricks_to_add)
 
