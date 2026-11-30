@@ -116,7 +116,9 @@ def is_poetry_without_pep_621_support(data) -> bool:
 
 
 def get_project_package_includes(namespace: str, data) -> List[dict]:
-    if is_poetry_without_pep_621_support(data):
+    if is_poetry_without_pep_621_support(
+        data
+    ) or repo.is_poetry_with_pep_621_format_and_bricks_in_packages_section(data):
         return data["tool"]["poetry"].get("packages", [])
 
     includes = (
@@ -177,7 +179,9 @@ def get_pep_621_optional_dependencies(data) -> List[str]:
 
 
 def parse_project_dependencies(data) -> dict:
-    if is_poetry_without_pep_621_support(data):
+    if is_poetry_without_pep_621_support(
+        data
+    ) or repo.is_poetry_with_pep_621_format_and_bricks_in_packages_section(data):
         deps = data["tool"]["poetry"].get("dependencies", {})
         res: dict = reduce(parse_poetry_dependency, deps.items(), {})
 

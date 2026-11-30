@@ -136,3 +136,20 @@ def is_uv(pyproject: dict) -> bool:
 
 def is_pep_621_ready(pyproject: dict) -> bool:
     return pyproject.get("project", {}).get("name") is not None
+
+
+def has_bricks_in_poetry_package_section(pyproject: dict) -> bool:
+    packages = pyproject.get("tool", {}).get("poetry", {}).get("packages", {})
+    expected = {"bases", "components", "../../bases", "../../components"}
+
+    return any(p.get("from") in expected for p in packages)
+
+
+def is_poetry_with_pep_621_format_and_bricks_in_packages_section(
+    pyproject: dict,
+) -> bool:
+    return (
+        is_poetry(pyproject)
+        and is_pep_621_ready(pyproject)
+        and has_bricks_in_poetry_package_section(pyproject)
+    )
