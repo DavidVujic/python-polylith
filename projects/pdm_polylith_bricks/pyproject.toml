@@ -17,15 +17,17 @@ Documentation = "https://davidvujic.github.io/python-polylith-docs"
 [project.entry-points."pdm.build.hook"]
 polylith-bricks = "pdm_polylith_bricks.polylith.pdm_project_hooks.core"
 
-[tool.polylith.bricks]
-"../../bases/polylith/pdm_project_hooks" = "polylith/pdm_project_hooks"
-"../../components/polylith/building" = "polylith/building"
-"../../components/polylith/configuration" = "polylith/configuration"
-"../../components/polylith/environment" = "polylith/environment"
-"../../components/polylith/parsing" = "polylith/parsing"
-"../../components/polylith/pdm" = "polylith/pdm"
-"../../components/polylith/repo" = "polylith/repo"
-"../../components/polylith/toml" = "polylith/toml"
+[tool.poetry]
+packages = [
+    {include = "polylith/pdm_project_hooks", from = "../../bases"},
+    {include = "polylith/building",from = "../../components"},
+    {include = "polylith/configuration",from = "../../components"},
+    {include = "polylith/environment",from = "../../components"},
+    {include = "polylith/parsing",from = "../../components"},
+    {include = "polylith/pdm",from = "../../components"},
+    {include = "polylith/repo",from = "../../components"},
+    {include = "polylith/toml",from = "../../components"},
+]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
