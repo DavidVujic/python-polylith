@@ -21,41 +21,42 @@ Documentation = "https://davidvujic.github.io/python-polylith-docs"
 [project.entry-points."poetry.application.plugin"]
 poetry-polylith-plugin = "polylith.poetry_plugin:PolylithPlugin"
 
+[tool.poetry]
+packages = [{ include = ".agents", from = "../../"}]
+
 # Poetry itself is incompatible with having no upper bound.
 [tool.poetry.dependencies]
 python = ">=3.10,<4"
 
-[tool.poetry]
-packages = [
-    { include = "polylith/poetry_plugin", from = "../../bases" },
-    { include = "polylith/alias", from = "../../components" },
-    { include = "polylith/bricks", from = "../../components" },
-    { include = "polylith/check", from = "../../components" },
-    { include = "polylith/commands", from = "../../components" },
-    { include = "polylith/configuration", from = "../../components" },
-    { include = "polylith/deps", from = "../../components" },
-    { include = "polylith/development", from = "../../components" },
-    { include = "polylith/diff", from = "../../components" },
-    { include = "polylith/dirs", from = "../../components" },
-    { include = "polylith/distributions", from = "../../components" },
-    { include = "polylith/files", from = "../../components" },
-    { include = "polylith/imports", from = "../../components" },
-    { include = "polylith/info", from = "../../components" },
-    { include = "polylith/interactive",from = "../../components" },
-    { include = "polylith/interface", from = "../../components" },
-    { include = "polylith/libs", from = "../../components" },
-    { include = "polylith/output", from = "../../components" },
-    { include = "polylith/poetry", from = "../../components" },
-    { include = "polylith/project", from = "../../components" },
-    { include = "polylith/readme", from = "../../components" },
-    { include = "polylith/repo", from = "../../components" },
-    { include = "polylith/reporting", from = "../../components" },
-    { include = "polylith/sync", from = "../../components" },
-    { include = "polylith/test", from = "../../components" },
-    { include = "polylith/toml", from = "../../components" },
-    { include = "polylith/workspace", from = "../../components" },
-    { include = "polylith/yaml", from = "../../components" },
-]
+[tool.polylith.bricks]
+"../../bases/polylith/poetry_plugin" = "polylith/poetry_plugin"
+"../../components/polylith/alias" = "polylith/alias"
+"../../components/polylith/bricks" = "polylith/bricks"
+"../../components/polylith/check" = "polylith/check"
+"../../components/polylith/commands" = "polylith/commands"
+"../../components/polylith/configuration" = "polylith/configuration"
+"../../components/polylith/deps" = "polylith/deps"
+"../../components/polylith/development" = "polylith/development"
+"../../components/polylith/diff" = "polylith/diff"
+"../../components/polylith/dirs" = "polylith/dirs"
+"../../components/polylith/distributions" = "polylith/distributions"
+"../../components/polylith/files" = "polylith/files"
+"../../components/polylith/imports" = "polylith/imports"
+"../../components/polylith/info" = "polylith/info"
+"../../components/polylith/interactive" = "polylith/interactive"
+"../../components/polylith/interface" = "polylith/interface"
+"../../components/polylith/libs" = "polylith/libs"
+"../../components/polylith/output" = "polylith/output"
+"../../components/polylith/poetry" = "polylith/poetry"
+"../../components/polylith/project" = "polylith/project"
+"../../components/polylith/readme" = "polylith/readme"
+"../../components/polylith/repo" = "polylith/repo"
+"../../components/polylith/reporting" = "polylith/reporting"
+"../../components/polylith/sync" = "polylith/sync"
+"../../components/polylith/test" = "polylith/test"
+"../../components/polylith/toml" = "polylith/toml"
+"../../components/polylith/workspace" = "polylith/workspace"
+"../../components/polylith/yaml" = "polylith/yaml"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

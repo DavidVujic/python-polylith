@@ -21,15 +21,13 @@ Documentation = "https://davidvujic.github.io/python-polylith-docs"
 [project.entry-points.hatch]
 polylith-bricks = "hatch_polylith_bricks.polylith.hatch_hooks.hooks"
 
-[tool.poetry]
-packages = [
-    {include = "polylith/hatch_hooks", from = "../../bases"},
-    {include = "polylith/repo",from = "../../components"},
-    {include = "polylith/parsing",from = "../../components"},
-    {include = "polylith/hatch",from = "../../components"},
-    {include = "polylith/toml",from = "../../components"},
-    {include = "polylith/building",from = "../../components"},
-]
+[tool.polylith.bricks]
+"../../bases/polylith/hatch_hooks" = "polylith/hatch_hooks"
+"../../components/polylith/building" = "polylith/building"
+"../../components/polylith/hatch" = "polylith/hatch"
+"../../components/polylith/parsing" = "polylith/parsing"
+"../../components/polylith/repo" = "polylith/repo"
+"../../components/polylith/toml" = "polylith/toml"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
