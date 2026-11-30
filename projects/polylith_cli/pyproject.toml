@@ -1,13 +1,27 @@
-[tool.poetry]
+[project]
 name = "polylith-cli"
-version = "1.54.0"
+version = "1.55.0"
 description = "Python tooling support for the Polylith Architecture"
-authors = ['David Vujic']
-homepage = "https://davidvujic.github.io/python-polylith-docs/"
-repository = "https://github.com/davidvujic/python-polylith"
-license = "MIT"
+authors = [{ name = "David Vujic" }]
 readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "tomlkit",
+    "rich",
+    "typer",
+    "pyyaml",
+    "typing_extensions"
+]
 
+[project.urls]
+Repository = "https://github.com/davidvujic/python-polylith"
+Documentation = "https://davidvujic.github.io/python-polylith-docs"
+
+[project.scripts]
+poly = "polylith_cli.polylith.cli.core:app"
+
+[tool.poetry]
 packages = [
     { include = "polylith/cli", from = "../../bases" },
     { include = "polylith/alias", from = "../../components" },
@@ -42,20 +56,6 @@ packages = [
     { include = ".agents", from = "../../"}
 ]
 
-[tool.poetry.dependencies]
-python = "^3.8"
-tomlkit = "0.*"
-rich = "*"
-typer = "0.*"
-pyyaml = "*"
-typing_extensions = [
-  { version = "<4.14", python = ">=3.8,<3.9" },
-  { version = "*",     python = ">=3.9" }
-]
-
-[tool.poetry.scripts]
-poly = "polylith_cli.polylith.cli.core:app"
-
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

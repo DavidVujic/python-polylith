@@ -1,11 +1,44 @@
-[tool.poetry]
+[project]
 name = "python-polylith"
-version = "0.0.2"
+version = "0.1.0"
 description = "A Python Polylith repo adding tooling support for the Polylith Architecture"
-authors = ["David Vujic"]
-homepage = "https://github.com/davidvujic/python-polylith"
-repository = "https://github.com/davidvujic/python-polylith"
+authors = [{ name = "David Vujic" }]
 readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "poetry>=2",
+    "tomlkit",
+    "rich",
+    "cleo",
+    "hatchling",
+    "typer",
+    "pyyaml",
+    "typing_extensions"
+]
+
+[dependency-groups]
+dev = [
+    "black",
+    "isort",
+    "mypy",
+    "flake8",
+    "pytest",
+    "types-pyyaml"
+]
+
+[project.urls]
+Repository = "https://github.com/davidvujic/python-polylith"
+Documentation = "https://davidvujic.github.io/python-polylith-docs"
+
+[project.scripts]
+poly = "polylith.cli.core:app"
+
+# Poetry itself is incompatible with having no upper bound.
+[tool.poetry.dependencies]
+python = ">=3.10,<4"
+
+[tool.poetry]
 packages = [
     { include = "polylith/poetry_plugin", from = "bases" },
     { include = "polylith/cli", from = "bases" },
@@ -47,37 +80,12 @@ packages = [
     { include = "development" },
 ]
 
-[tool.poetry.dependencies]
-python = "^3.8.1"
-poetry = "*"
-tomlkit = "0.*"
-rich = "*"
-cleo = "^2.1.0"
-hatchling = "1.*"
-typer = "0.*"
-pyyaml = "*"
-typing_extensions = [
-  { version = "<4.14", python = ">=3.8,<3.9" },
-  { version = "*",     python = ">=3.9" }
-]
-
-[tool.poetry.group.dev.dependencies]
-black = "^24.3.0"
-isort = "^5.10.1"
-mypy = "1.14.0"
-flake8 = "^7.0.0"
-pytest = "^8.3.5"
-types-pyyaml = "^6.0.12.20241230"
-
-[tool.poetry.scripts]
-poly = "polylith.cli.core:app"
-
 [tool.isort]
 profile = "black"
 
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
-
 [tool.pytest.ini_options]
 addopts = "-sv"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
