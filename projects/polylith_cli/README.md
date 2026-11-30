@@ -12,7 +12,7 @@ for _Poetry_, _Hatch_, _PDM_, _Pixi_, _Maturin_ and others.
 
 ## Quick Start for uv users
 ``` shell
-uv init -name my_repo  # name your repo
+uv init my_repo  # name your repo
 
 cd my_repo
 
@@ -30,6 +30,10 @@ uv run poly create workspace --name my_namespace --theme loose
 ### Edit the configuration
 The recommended build backend for  uv is Hatch. Make uv (and Hatch) aware of the way Polylith organizes source code:
 ``` toml
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [tool.hatch.build]
 dev-mode-dirs = ["components", "bases", "development", "."]
 ```
