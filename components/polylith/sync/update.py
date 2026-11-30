@@ -104,8 +104,9 @@ def has_bricks_in_poetry_package_section(data: TOMLDocument) -> bool:
     copy = copy_toml_data(data)
 
     packages = copy.get("tool", {}).get("poetry", {}).get("packages", {})
+    expected = {"bases", "components", "../../bases", "../../components"}
 
-    return any(p.get("from") in {"bases", "components"} for p in packages)
+    return any(p.get("from") in expected for p in packages)
 
 
 def is_poetry_with_pep_621_format_and_bricks_in_packages_section(
