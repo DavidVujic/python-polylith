@@ -122,18 +122,14 @@ hatchling_project_data = """\
 
 [tool.polylith.bricks]
 "bases/hello/first" = "hello/first"
-""".format(
-    build_system=hatchling_build_system
-)
+""".format(build_system=hatchling_build_system)
 
 hatch_specific_project_data = """\
 {build_system}
 
 [tool.hatch.build.force-include]
 "bases/hello/first" = "hello/first"
-""".format(
-    build_system=hatchling_build_system
-)
+""".format(build_system=hatchling_build_system)
 
 
 def test_generate_updated_poetry_project():

@@ -7,7 +7,7 @@ from polylith.reporting import theme
 from rich.console import Console
 from rich.table import Table
 
-replacements = {"\u2714": "X", "\U0001F448": "<-", "\U0001F449": "->"}
+replacements = {"\u2714": "X", "\U0001f448": "<-", "\U0001f449": "->"}
 
 
 def replace_char(data: str, pair: Tuple[str, str]) -> str:

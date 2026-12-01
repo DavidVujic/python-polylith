@@ -83,24 +83,20 @@ def test_extract_the_all_variable_from_module_pointer(tmp_path: Path) -> None:
     init = package_dir / "__init__.py"
     core = package_dir / "core.py"
 
-    init.write_text(
-        """
+    init.write_text("""
 from .core import *\
 
 
 __all__ = core.__all__
-"""
-    )
+""")
 
-    core.write_text(
-        f"""
+    core.write_text(f"""
 __all__ = ["{expected}"]
 
 
 def pub_func():
     pass
-"""
-    )
+""")
 
     assert parser.extract_the_all_variable(init) == {expected}
     assert parser.fetch_api_for_path(init) == {expected}
