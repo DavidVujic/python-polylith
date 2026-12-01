@@ -1,4 +1,4 @@
-""" Borrowed from github.com/PyCQA/isort library. Thank you! """
+"""Borrowed from github.com/PyCQA/isort library. Thank you!"""
 
 stdlib_python_3_8 = {
     "_ast",
@@ -296,6 +296,13 @@ def to_py314(stdlib: set) -> set:
     return union(stdlib, news, removed)
 
 
+def to_py315(stdlib: set) -> set:
+    news = {"profiling"}
+    removed = {"sre", "sre_compile", "sre_constants", "sre_parse"}
+
+    return union(stdlib, news, removed)
+
+
 py38 = with_extras(stdlib_python_3_8)
 py39 = to_py39(py38)
 py310 = to_py310(py39)
@@ -303,6 +310,7 @@ py311 = to_py311(py310)
 py312 = to_py312(py311)
 py313 = to_py313(py312)
 py314 = to_py314(py313)
+py315 = to_py315(py314)
 
 standard_libs = {
     "3.8": py38,
@@ -312,4 +320,5 @@ standard_libs = {
     "3.12": py312,
     "3.13": py313,
     "3.14": py314,
+    "3.15": py315,
 }
