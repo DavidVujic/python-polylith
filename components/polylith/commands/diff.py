@@ -55,6 +55,29 @@ def calculate_dependent_bricks(
     return {"bases": dependent_bases, "components": dependent_components}
 
 
+def _filter_projects_data(projects_data: List[dict], projects: set) -> List[dict]:
+    return [p for p in projects_data if p["path"].name in projects]
+
+
+def print_detected_project_changes(
+    projects_data: List[dict], changed_projects: List[str], short: bool
+) -> None:
+    changed_projects_data = _filter_projects_data(projects_data, set(changed_projects))
+
+    diff.report.print_detected_changes_in_projects(changed_projects_data, short)
+
+
+def print_diff_details(
+    projects_data: List[dict], bases: list, components: list
+) -> None:
+    projects = diff.collect.get_projects_for_changed_bricks(
+        projects_data, bases, components
+    )
+    changed_bricks_projects_data = _filter_projects_data(projects_data, projects)
+
+    diff.report.print_diff_details(changed_bricks_projects_data, bases, components)
+
+
 def print_views(root: Path, tag: str, options: dict) -> None:
     short = options.get("short", False)
     only_bricks = options.get("bricks", False)
@@ -63,27 +86,29 @@ def print_views(root: Path, tag: str, options: dict) -> None:
 
     ns = configuration.get_namespace_from_config(root)
     files = diff.collect.get_files(tag)
-
-    changed_bases = diff.collect.get_changed_bases(root, files, ns)
-    changed_components = diff.collect.get_changed_components(root, files, ns)
-    changed_bricks = set(changed_bases + changed_components)
-    changed_projects = diff.collect.get_changed_projects(root, files)
     projects_data = get_projects_data(root, ns)
 
+    bases = diff.collect.get_changed_bases(root, files, ns)
+    components = diff.collect.get_changed_components(root, files, ns)
+    projects = diff.collect.get_changed_projects(root, files)
+
     affected_projects = diff.collect.get_projects_affected_by_changes(
-        projects_data, changed_projects, changed_bases, changed_components
+        projects_data, projects, bases, components
     )
-    affected_teams = diff.collect.get_affected_teams(projects_data, affected_projects)
+    affected_projects_data = _filter_projects_data(projects_data, affected_projects)
+    affected_teams = diff.collect.get_affected_teams(affected_projects_data)
+
+    dependent_bricks = (
+        calculate_dependent_bricks(
+            root, ns, projects_data, set(bases + components)
+        )
+        if with_deps
+        else {}
+    )
 
     if only_bricks:
-        dependent_bricks = (
-            calculate_dependent_bricks(root, ns, projects_data, changed_bricks)
-            if with_deps
-            else {}
-        )
-
         diff.report.print_detected_changes_in_bricks(
-            changed_bases, changed_components, dependent_bricks, options
+            bases, components, dependent_bricks, options
         )
 
         return
@@ -98,10 +123,14 @@ def print_views(root: Path, tag: str, options: dict) -> None:
 
         return
 
-    diff.report.print_diff_summary(tag, changed_bases, changed_components)
-    diff.report.print_detected_changes_in_projects(changed_projects, short)
-    diff.report.print_diff_details(projects_data, changed_bases, changed_components)
+    diff.report.print_diff_summary(tag, bases, components)
+
+    print_detected_project_changes(projects_data, projects, short)
+    print_diff_details(projects_data, bases, components)
+
     diff.report.print_teams_affected_by_changes(affected_teams, short)
+    diff.report.print_groups_affected_by_changes(affected_projects_data)
+    diff.report.print_changes_usage(dependent_bricks)
 
 
 def run(tag_name: Union[str, None], options: dict):

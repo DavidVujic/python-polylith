@@ -115,27 +115,31 @@ def _affected(projects_data: List[dict], brick_type: str, bricks: List[str]) -> 
     return {k for k, v in res.items() if v}
 
 
+def get_projects_for_changed_bricks(
+    projects_data: List[dict],
+    bases: List[str],
+    components: List[str],
+) -> Set[str]:
+    a = _affected(projects_data, "components", components)
+    b = _affected(projects_data, "bases", bases)
+
+    return {*a, *b}
+
+
 def get_projects_affected_by_changes(
     projects_data: List[dict],
     projects: List[str],
     bases: List[str],
     components: List[str],
 ) -> Set[str]:
-    a = _affected(projects_data, "components", components)
-    b = _affected(projects_data, "bases", bases)
-    c = set(projects)
+    res = get_projects_for_changed_bricks(projects_data, bases, components)
+    extra = set(projects)
 
-    return {*a, *b, *c}
+    return {*res, *extra}
 
 
-def get_affected_teams(
-    projects_data: List[dict], affected_projects: Set[str]
-) -> Set[str]:
-    relevant_projects = [
-        p for p in projects_data if p["path"].name in affected_projects
-    ]
-
-    teams_matrix = [list(p["teams"]) for p in relevant_projects]
+def get_affected_teams(projects_data: List[dict]) -> Set[str]:
+    teams_matrix = [list(p["teams"]) for p in projects_data]
     flattened: List[str] = reduce(operator.iadd, teams_matrix, [])
 
     return set().union(flattened)

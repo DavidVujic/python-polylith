@@ -21,3 +21,6 @@ polylith-cli = "cli"
 [tool.polylith.projects.groups]
 hooks = ["hatch", "pdm-bricks", "pdm-workspace"]
 command-line = ["poetry-plugin", "cli"]
+
+[tool.polylith.projects.teams]
+maintainers = ["hooks", "command-line"]
