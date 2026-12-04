@@ -130,7 +130,7 @@ def diff_command(
     short: Annotated[bool, options.short] = False,
     bricks: Annotated[bool, Option(help="Print changed bricks.")] = False,
     deps: Annotated[
-        bool, Option(help="Print bricks that depend on changes. Use with --bricks.")
+        bool, Option(help="Print bricks that depend on changes.")
     ] = False,
     teams: Annotated[bool, options.team] = False,
 ):
