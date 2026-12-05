@@ -99,9 +99,7 @@ def print_views(root: Path, tag: str, options: dict) -> None:
     affected_teams = diff.collect.get_affected_teams(affected_projects_data)
 
     dependent_bricks = (
-        calculate_dependent_bricks(
-            root, ns, projects_data, set(bases + components)
-        )
+        calculate_dependent_bricks(root, ns, projects_data, set(bases + components))
         if with_deps
         else {}
     )
