@@ -15,7 +15,7 @@ The main use case is to support having one or more microservices (or apps) in a 
 [![Download Stats](https://img.shields.io/pypi/dm/polylith-cli?label=CLI%20Downloads)](https://pypistats.org/packages/polylith-cli)
 
 
-## What's Polylith? :thinking:
+## What's Polylith?
 >... Polylith is a software architecture that applies functional thinking at the system scale. It helps us build simple, maintainable, testable, and scalable backend systems. ...
 (from the [Polylith Architecture docs](https://polylith.gitbook.io/polylith/))
 
@@ -44,8 +44,8 @@ You will find installation, setup, usage guides, examples and more.
 You can use Polylith with Poetry, Hatch, PDM, Rye, Maturin, Pixi, uv and Pantsbuild.
 This repo contains a Poetry plugin, a standalone CLI and build hooks.
 
-* [a Poetry Plugin](https://pypi.org/project/poetry-polylith-plugin)
 * [a CLI](https://pypi.org/project/polylith-cli)
+* [a Poetry Plugin](https://pypi.org/project/poetry-polylith-plugin)
 * [a Hatch Build Hook](https://pypi.org/project/hatch-polylith-bricks/)
 * [a PDM Build Hook for projects](https://pypi.org/project/pdm-polylith-bricks/)
 * [a PDM Build Hook for the workspace](https://pypi.org/project/pdm-polylith-workspace/)
