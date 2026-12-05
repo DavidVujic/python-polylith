@@ -1,6 +1,5 @@
 import operator
 from functools import reduce
-from typing import List, Set
 
 from polylith import info
 from polylith.reporting import theme
@@ -11,7 +10,7 @@ from rich.table import Table
 
 
 def print_diff_details(
-    projects_data: List[dict], bases: List[str], components: List[str]
+    projects_data: list[dict], bases: list[str], components: list[str]
 ) -> None:
     if not bases and not components:
         return
@@ -26,7 +25,7 @@ def print_diff_details(
     console.print(table, overflow="ellipsis")
 
 
-def print_detected_changes(changes: List[str], markup: str, short: bool) -> None:
+def print_detected_changes(changes: list[str], markup: str, short: bool) -> None:
     if not changes:
         return
 
@@ -40,7 +39,7 @@ def print_detected_changes(changes: List[str], markup: str, short: bool) -> None
         console.print(f"[data]:gear: Changes found in [/][{markup}]{brick}[/]")
 
 
-def print_detected_dependent(bases: List[str], components: List[str]) -> None:
+def print_detected_dependent(bases: list[str], components: list[str]) -> None:
     console = Console(theme=theme.poly_theme)
 
     printable_bases = [f"[base]{b}[/]" for b in bases]
@@ -53,8 +52,8 @@ def print_detected_dependent(bases: List[str], components: List[str]) -> None:
 
 
 def print_detected_changes_in_bricks(
-    changed_bases: List[str],
-    changed_components: List[str],
+    changed_bases: list[str],
+    changed_components: list[str],
     dependent_bricks: dict,
     options: dict,
 ) -> None:
@@ -77,18 +76,18 @@ def print_detected_changes_in_bricks(
         print_detected_dependent(dependent_bases, dependent_components)
 
 
-def print_detected_changes_in_projects(projects_data: List[dict], short: bool) -> None:
+def print_detected_changes_in_projects(projects_data: list[dict], short: bool) -> None:
     projects = [p.get("alias") or p["name"] for p in projects_data]
     print_detected_changes(projects, "proj", short)
 
 
-def print_projects_affected_by_changes(projects: Set[str], short: bool) -> None:
+def print_projects_affected_by_changes(projects: set[str], short: bool) -> None:
     sorted_projects = sorted(projects)
 
     print_detected_changes(sorted_projects, "proj", short)
 
 
-def print_teams_affected_by_changes(teams: Set[str], short: bool) -> None:
+def print_teams_affected_by_changes(teams: set[str], short: bool) -> None:
     if not teams:
         return
 
@@ -109,9 +108,9 @@ def print_teams_affected_by_changes(teams: Set[str], short: bool) -> None:
     console.print(table, overflow="ellipsis")
 
 
-def print_groups_affected_by_changes(projects_data: List[dict]) -> None:
+def print_groups_affected_by_changes(projects_data: list[dict]) -> None:
     matrix = [list(p["groups"]) for p in projects_data]
-    flattened: List[str] = reduce(operator.iadd, matrix, [])
+    flattened: list[str] = reduce(operator.iadd, matrix, [])
     sorted_groups = sorted(set(flattened))
 
     if not sorted_groups:
@@ -152,7 +151,7 @@ def print_changes_usage(dependent_bricks: dict) -> None:
     console.print(table, overflow="ellipsis")
 
 
-def print_diff_summary(tag: str, bases: List[str], components: List[str]) -> None:
+def print_diff_summary(tag: str, bases: list[str], components: list[str]) -> None:
     console = Console(theme=theme.poly_theme)
 
     console.print(Padding(f"[data]Diff: based on {tag}[/]", (1, 0, 1, 0)))

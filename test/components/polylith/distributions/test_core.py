@@ -1,6 +1,5 @@
 import importlib.metadata
 import sys
-from typing import List, Union
 
 import pytest
 from polylith import distributions
@@ -10,8 +9,8 @@ class FakeDist:
     def __init__(
         self,
         name: str,
-        read_text_data: Union[str, None] = None,
-        files: Union[List[importlib.metadata.PathDistribution], None] = None,
+        read_text_data: str | None = None,
+        files: list[importlib.metadata.PathDistribution] | None = None,
     ):
         self.read_text_data = read_text_data
         self.metadata = {"name": name}

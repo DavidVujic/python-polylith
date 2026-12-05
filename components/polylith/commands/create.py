@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import Union
 
 from polylith import configuration, repo
 
 
-def create(name: Union[str, None], description: Union[str, None], fn):
+def create(name: str | None, description: str | None, fn):
     root = repo.get_workspace_root(Path.cwd())
     namespace = configuration.get_namespace_from_config(root)
 

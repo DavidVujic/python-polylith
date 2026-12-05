@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import Set
 
 from polylith import imports, workspace
 
 
-def extract_bricks(paths: Set[Path], ns: str) -> dict:
+def extract_bricks(paths: set[Path], ns: str) -> dict:
     all_imports = imports.fetch_all_imports(paths)
 
     return imports.extract_brick_imports(all_imports, ns)
@@ -31,17 +30,17 @@ def with_unknown_components(root: Path, ns: str, brick_imports: dict) -> dict:
     return with_unknown_components(root, ns, collected)
 
 
-def diff(known_bricks: Set[str], bases: Set[str], components: Set[str]) -> Set[str]:
+def diff(known_bricks: set[str], bases: set[str], components: set[str]) -> set[str]:
     bricks = set().union(bases, components)
 
     return known_bricks.difference(bricks)
 
 
-def flatten_imported_bricks(imports: dict) -> Set[str]:
+def flatten_imported_bricks(imports: dict) -> set[str]:
     return set().union(*imports.values())
 
 
-def to_flattened_imports(brick_imports: dict) -> Set[str]:
+def to_flattened_imports(brick_imports: dict) -> set[str]:
     flattened_bases = flatten_imported_bricks(brick_imports["bases"])
     flattened_components = flatten_imported_bricks(brick_imports["components"])
 
@@ -49,8 +48,8 @@ def to_flattened_imports(brick_imports: dict) -> Set[str]:
 
 
 def imports_diff(
-    brick_imports: dict, bases: Set[str], components: Set[str]
-) -> Set[str]:
+    brick_imports: dict, bases: set[str], components: set[str]
+) -> set[str]:
     flattened_imports = to_flattened_imports(brick_imports)
 
     return diff(flattened_imports, bases, components)
@@ -61,8 +60,8 @@ def is_used(brick: str, imported_bricks: dict) -> bool:
 
 
 def find_unused_bricks(
-    brick_imports: dict, bases: Set[str], components: Set[str]
-) -> Set[str]:
+    brick_imports: dict, bases: set[str], components: set[str]
+) -> set[str]:
     all_brick_imports = {**brick_imports["bases"], **brick_imports["components"]}
 
     bricks = to_flattened_imports(brick_imports).difference(bases)

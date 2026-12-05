@@ -1,6 +1,5 @@
 import ast
 from pathlib import Path
-from typing import List, Union
 
 
 def create_namespace_path(top_ns: str, current: str) -> str:
@@ -64,13 +63,13 @@ def rewrite(source: Path, ns: str, top_ns: str) -> bool:
     return False
 
 
-def rewrite_module(module: Path, ns: str, top_ns: str) -> Union[str, None]:
+def rewrite_module(module: Path, ns: str, top_ns: str) -> str | None:
     was_rewritten = rewrite(module, ns, top_ns)
 
     return f"{module.parent.name}/{module.name}" if was_rewritten else None
 
 
-def rewrite_modules(path: Path, ns: str, top_ns: str) -> List[str]:
+def rewrite_modules(path: Path, ns: str, top_ns: str) -> list[str]:
     """Rewrite modules in bricks with new top namespace
 
     returns a list of bricks that was rewritten

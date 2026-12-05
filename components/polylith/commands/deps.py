@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List, Set
 
 from polylith import deps, info, interface
 from polylith.dirs import get_bases_data, get_components_data
@@ -13,18 +12,18 @@ def get_imports(root: Path, ns: str, bricks: dict) -> dict:
     return {**brick_imports["bases"], **brick_imports["components"]}
 
 
-def pick_name(data: List[dict]) -> Set[str]:
+def pick_name(data: list[dict]) -> set[str]:
     return {b["name"] for b in data}
 
 
-def get_bases(root: Path, ns: str, project_data: dict) -> Set[str]:
+def get_bases(root: Path, ns: str, project_data: dict) -> set[str]:
     if project_data:
         return set(project_data.get("bases", []))
 
     return pick_name(get_bases_data(root, ns))
 
 
-def get_components(root: Path, ns: str, project_data: dict) -> Set[str]:
+def get_components(root: Path, ns: str, project_data: dict) -> set[str]:
     if project_data:
         return set(project_data.get("components", []))
 

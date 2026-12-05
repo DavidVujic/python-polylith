@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Set
 
 from polylith import imports, libs, workspace
 from polylith.check import collect
@@ -34,7 +33,7 @@ def print_brick_imports(brick_imports: dict) -> None:
     _print_imports(components, "components")
 
 
-def print_missing_deps(diff: Set[str], project_name: str) -> None:
+def print_missing_deps(diff: set[str], project_name: str) -> None:
     if not diff:
         return
 
@@ -47,7 +46,7 @@ def print_missing_deps(diff: Set[str], project_name: str) -> None:
     )
 
 
-def print_excluded_deps(excluded: Set[str], project_name: str) -> None:
+def print_excluded_deps(excluded: set[str], project_name: str) -> None:
     if not excluded:
         return
 
@@ -60,7 +59,7 @@ def print_excluded_deps(excluded: Set[str], project_name: str) -> None:
     )
 
 
-def print_unused_bricks(bricks: Set[str], project_name: str) -> None:
+def print_unused_bricks(bricks: set[str], project_name: str) -> None:
     if not bricks:
         return
 
@@ -138,7 +137,7 @@ def create_exclude_report(collected_excludes: dict) -> dict:
 def create_report(
     project_data: dict,
     collected_imports: dict,
-    third_party_libs: Set,
+    third_party_libs: set,
     is_strict: bool = False,
 ) -> dict:
     bases = set(project_data.get("bases", []))

@@ -1,7 +1,6 @@
 import ast
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
-from typing import FrozenSet, List, Set, Union
 
 from polylith.imports import SYMBOLS, extract_api, list_imports, parse_module
 
@@ -9,7 +8,7 @@ PACKAGE_INTERFACE = "__init__.py"
 ALL_STATEMENT = "__all__"
 
 
-def target_names(t: ast.AST) -> Set[str]:
+def target_names(t: ast.AST) -> set[str]:
     if isinstance(t, ast.Name):
         return {t.id}
 
@@ -19,7 +18,7 @@ def target_names(t: ast.AST) -> Set[str]:
     return set()
 
 
-def extract_variables(statement: ast.stmt) -> Set[str]:
+def extract_variables(statement: ast.stmt) -> set[str]:
     if isinstance(statement, ast.Assign):
         return {n for t in statement.targets for n in target_names(t)}
 
@@ -36,12 +35,12 @@ def is_private(symbol_name: str) -> bool:
     return symbol_name.startswith("_")
 
 
-@lru_cache(maxsize=None)
+@cache
 def parse(path: Path) -> ast.Module:
     return parse_module(path)
 
 
-def extract_symbols(path: Path) -> Set[str]:
+def extract_symbols(path: Path) -> set[str]:
     tree = parse(path)
 
     return {
@@ -49,7 +48,7 @@ def extract_symbols(path: Path) -> Set[str]:
     }
 
 
-def extract_public_variables(path: Path) -> Set[str]:
+def extract_public_variables(path: Path) -> set[str]:
     tree = parse(path)
 
     return {v for s in tree.body for v in extract_variables(s) if not is_private(v)}
@@ -63,7 +62,7 @@ def is_string_constant(expression: ast.AST) -> bool:
     return isinstance(expression, ast.Constant) and isinstance(expression.value, str)
 
 
-def attribute_expr_to_parts(expr: ast.AST) -> List[str]:
+def attribute_expr_to_parts(expr: ast.AST) -> list[str]:
     if isinstance(expr, ast.Name):
         return [expr.id]
 
@@ -75,7 +74,7 @@ def attribute_expr_to_parts(expr: ast.AST) -> List[str]:
     return []
 
 
-def find_the_all_variable(statement: ast.stmt) -> Union[Set[str], None]:
+def find_the_all_variable(statement: ast.stmt) -> set[str] | None:
     if not isinstance(statement, ast.Assign):
         return None
 
@@ -91,7 +90,7 @@ def find_the_all_variable(statement: ast.stmt) -> Union[Set[str], None]:
     return {e.value for e in statement.value.elts if isinstance(e, ast.Constant)}
 
 
-def find_the_all_pointer(statement: ast.stmt) -> Union[str, None]:
+def find_the_all_pointer(statement: ast.stmt) -> str | None:
     if not isinstance(statement, ast.Assign):
         return None
 
@@ -111,7 +110,7 @@ def find_the_all_pointer(statement: ast.stmt) -> Union[str, None]:
     return ".".join(module_path)
 
 
-def resolve_local_module_path(package_dir: Path, module_ref: str) -> Union[Path, None]:
+def resolve_local_module_path(package_dir: Path, module_ref: str) -> Path | None:
     parts = tuple(p for p in module_ref.split(".") if p)
 
     if not parts:
@@ -127,7 +126,7 @@ def resolve_local_module_path(package_dir: Path, module_ref: str) -> Union[Path,
     return module_init if module_init.exists() else None
 
 
-def _extract_the_all_variable(path: Path, visited: FrozenSet[Path]) -> Set[str]:
+def _extract_the_all_variable(path: Path, visited: frozenset[Path]) -> set[str]:
     if path in visited:
         return set()
 
@@ -152,15 +151,15 @@ def _extract_the_all_variable(path: Path, visited: FrozenSet[Path]) -> Set[str]:
     return _extract_the_all_variable(resolved, visited) if resolved else set()
 
 
-def extract_the_all_variable(path: Path) -> Set[str]:
+def extract_the_all_variable(path: Path) -> set[str]:
     return _extract_the_all_variable(path, frozenset())
 
 
-def extract_imported_api(path: Path) -> Set[str]:
+def extract_imported_api(path: Path) -> set[str]:
     return extract_api(list_imports(path))
 
 
-def fetch_api_for_path(path: Path) -> Set[str]:
+def fetch_api_for_path(path: Path) -> set[str]:
     imported_api = extract_imported_api(path)
     symbols = extract_symbols(path)
     variables = extract_public_variables(path)
@@ -169,7 +168,7 @@ def fetch_api_for_path(path: Path) -> Set[str]:
     return imported_api | symbols | variables | the_all_variable
 
 
-def fetch_api(paths: Set[Path]) -> dict:
+def fetch_api(paths: set[Path]) -> dict:
     interface_paths = [Path(p / PACKAGE_INTERFACE) for p in paths]
 
     interfaces = [p for p in interface_paths if p.exists()]

@@ -91,7 +91,7 @@ def _extract_workspace_member_libs(name: str) -> dict:
         test_path, uv_workspace_lock_file, "toml"
     )
 
-    extended_project_data = {**project_data, **{"name": name}}
+    extended_project_data = {**project_data, "name": name}
 
     return lock_files.extract_workspace_member_libs(
         data,

@@ -1,6 +1,5 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import Union
 
 import tomlkit
 
@@ -66,7 +65,7 @@ def is_python_workspace_root(path: Path) -> bool:
     return has_workspace_config(data)
 
 
-def find_upwards(cwd: Path, name: str) -> Union[Path, None]:
+def find_upwards(cwd: Path, name: str) -> Path | None:
     if is_drive_root(cwd):
         return None
 
@@ -84,13 +83,13 @@ def find_upwards(cwd: Path, name: str) -> Union[Path, None]:
     return find_upwards(cwd.parent, name)
 
 
-def find_upwards_dir(cwd: Path, name: str) -> Union[Path, None]:
+def find_upwards_dir(cwd: Path, name: str) -> Path | None:
     fullpath = find_upwards(cwd, name)
 
     return fullpath.parent if fullpath else None
 
 
-def find_workspace_root(cwd: Path) -> Union[Path, None]:
+def find_workspace_root(cwd: Path) -> Path | None:
     workspace_root = find_upwards_dir(cwd, workspace_file)
 
     if workspace_root:

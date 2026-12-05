@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import List, Set, Union
+from typing import Annotated
 
 from polylith import commands, configuration, info, repo
 from polylith.cli import build, create, env, options, test
 from typer import Exit, Option, Typer
-from typing_extensions import Annotated
 
 app = Typer(no_args_is_help=True)
 
@@ -38,8 +37,8 @@ app.add_typer(
 
 
 def filtered_projects_data(
-    projects_data: List[dict], directory: Union[str, None]
-) -> List[dict]:
+    projects_data: list[dict], directory: str | None
+) -> list[dict]:
     dir_path = Path(directory).as_posix() if directory else Path.cwd().name
 
     return [p for p in projects_data if dir_path in p["path"].as_posix()]
@@ -59,12 +58,12 @@ def enriched_with_lock_file_data(
 
 
 def enriched_with_lock_files_data(
-    root: Path, projects_data: List[dict], is_verbose: bool
-) -> List[dict]:
+    root: Path, projects_data: list[dict], is_verbose: bool
+) -> list[dict]:
     return [enriched_with_lock_file_data(root, p, is_verbose) for p in projects_data]
 
 
-def _to_group(group: str) -> Set[str]:
+def _to_group(group: str) -> set[str]:
     return set(str.split(group, ",")) if group else set()
 
 

@@ -3,7 +3,6 @@ import re
 import subprocess
 from functools import reduce
 from pathlib import Path
-from typing import List, Set, Union
 
 from polylith import configuration, repo
 
@@ -36,7 +35,7 @@ def _is_match(root: Path, top_dir: str, pattern: str, file_path: Path) -> bool:
 
 
 def _get_changed(
-    root: Path, top_dir: str, pattern: str, changed_files: List[Path]
+    root: Path, top_dir: str, pattern: str, changed_files: list[Path]
 ) -> set:
     return {
         _parse_folder_parts(pattern, f)
@@ -55,7 +54,7 @@ def _parse_path_pattern(root: Path, top_dir: str, namespace: str) -> str:
 
 
 def _get_changed_bricks(
-    root: Path, top_dir: str, changed_files: List[Path], namespace: str
+    root: Path, top_dir: str, changed_files: list[Path], namespace: str
 ) -> list:
     pattern = _parse_path_pattern(root, top_dir, namespace)
 
@@ -63,22 +62,22 @@ def _get_changed_bricks(
 
 
 def get_changed_components(
-    root: Path, changed_files: List[Path], namespace: str
+    root: Path, changed_files: list[Path], namespace: str
 ) -> list:
     return _get_changed_bricks(root, repo.components_dir, changed_files, namespace)
 
 
-def get_changed_bases(root: Path, changed_files: List[Path], namespace: str) -> list:
+def get_changed_bases(root: Path, changed_files: list[Path], namespace: str) -> list:
     return _get_changed_bricks(root, repo.bases_dir, changed_files, namespace)
 
 
-def get_changed_projects(root: Path, changed_files: List[Path]) -> list:
+def get_changed_projects(root: Path, changed_files: list[Path]) -> list:
     res = _get_changed(root, repo.projects_dir, repo.projects_dir, changed_files)
     filtered = {p for p in res if p != repo.projects_dir}
     return sorted(filtered)
 
 
-def get_latest_tag(root: Path, key: Union[str, None]) -> Union[str, None]:
+def get_latest_tag(root: Path, key: str | None) -> str | None:
     tag_pattern = configuration.get_tag_pattern_from_config(root, key)
 
     if not tag_pattern:
@@ -97,7 +96,7 @@ def get_latest_tag(root: Path, key: Union[str, None]) -> Union[str, None]:
     return next(iter(res.stdout.decode("utf-8").split()), None)
 
 
-def get_files(tag: str) -> List[Path]:
+def get_files(tag: str) -> list[Path]:
     res = subprocess.run(
         ["git", "diff", tag, "--stat", "--name-only"],
         capture_output=True,
@@ -106,7 +105,7 @@ def get_files(tag: str) -> List[Path]:
     return [Path(p) for p in res.stdout.decode("utf-8").split()]
 
 
-def _affected(projects_data: List[dict], brick_type: str, bricks: List[str]) -> set:
+def _affected(projects_data: list[dict], brick_type: str, bricks: list[str]) -> set:
     res = {
         p["path"].name: set(p.get(brick_type, [])).intersection(bricks)
         for p in projects_data
@@ -116,10 +115,10 @@ def _affected(projects_data: List[dict], brick_type: str, bricks: List[str]) -> 
 
 
 def get_projects_for_changed_bricks(
-    projects_data: List[dict],
-    bases: List[str],
-    components: List[str],
-) -> Set[str]:
+    projects_data: list[dict],
+    bases: list[str],
+    components: list[str],
+) -> set[str]:
     a = _affected(projects_data, "components", components)
     b = _affected(projects_data, "bases", bases)
 
@@ -127,19 +126,19 @@ def get_projects_for_changed_bricks(
 
 
 def get_projects_affected_by_changes(
-    projects_data: List[dict],
-    projects: List[str],
-    bases: List[str],
-    components: List[str],
-) -> Set[str]:
+    projects_data: list[dict],
+    projects: list[str],
+    bases: list[str],
+    components: list[str],
+) -> set[str]:
     res = get_projects_for_changed_bricks(projects_data, bases, components)
     extra = set(projects)
 
     return {*res, *extra}
 
 
-def get_affected_teams(projects_data: List[dict]) -> Set[str]:
+def get_affected_teams(projects_data: list[dict]) -> set[str]:
     teams_matrix = [list(p["teams"]) for p in projects_data]
-    flattened: List[str] = reduce(operator.iadd, teams_matrix, [])
+    flattened: list[str] = reduce(operator.iadd, teams_matrix, [])
 
     return set().union(flattened)

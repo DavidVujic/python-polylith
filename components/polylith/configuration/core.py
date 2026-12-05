@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List, Set, Union
 
 from polylith import repo
 
@@ -27,7 +26,7 @@ def get_namespace_from_config(path: Path) -> str:
     return ns
 
 
-def get_tag_pattern_from_config(path: Path, key: Union[str, None]) -> Union[str, None]:
+def get_tag_pattern_from_config(path: Path, key: str | None) -> str | None:
     conf = get_polylith_config(path)
 
     patterns = conf.get("tag", {}).get("patterns")
@@ -40,7 +39,7 @@ def get_tag_pattern_from_config(path: Path, key: Union[str, None]) -> Union[str,
     return patterns.get(key) if patterns else None
 
 
-def get_tag_sort_options_from_config(path: Path) -> List[str]:
+def get_tag_sort_options_from_config(path: Path) -> list[str]:
     conf = get_polylith_config(path)
 
     options = conf.get("tag", {}).get("sorting")
@@ -117,14 +116,14 @@ def get_projects_config(path: Path) -> dict:
     return conf.get("projects", {})
 
 
-def get_project_alias_from_config(path: Path, project_name: str) -> Union[str, None]:
+def get_project_alias_from_config(path: Path, project_name: str) -> str | None:
     projects_conf = get_projects_config(path)
     alias = projects_conf.get("alias", {})
 
     return alias.get(project_name)
 
 
-def get_project_groups_from_config(path: Path, project_name: str) -> Set[str]:
+def get_project_groups_from_config(path: Path, project_name: str) -> set[str]:
     projects_conf = get_projects_config(path)
 
     alias = get_project_alias_from_config(path, project_name)
@@ -136,7 +135,7 @@ def get_project_groups_from_config(path: Path, project_name: str) -> Set[str]:
     return {k for k, v in groups.items() if project_name in v or alias in v}
 
 
-def get_project_teams_from_config(path: Path, project_name: str) -> Set[str]:
+def get_project_teams_from_config(path: Path, project_name: str) -> set[str]:
     projects_conf = get_projects_config(path)
 
     teams = projects_conf.get("teams") or {}

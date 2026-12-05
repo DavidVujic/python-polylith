@@ -1,6 +1,5 @@
 from functools import reduce
 from pathlib import Path
-from typing import List, Tuple
 
 from polylith.toml import load_toml
 from polylith.yaml import load_yaml
@@ -31,7 +30,7 @@ def pick_lock_file(path: Path) -> dict:
     return {"filename": filename, "filetype": filetype}
 
 
-def extract_libs_from_packages(packages: List[dict]) -> dict:
+def extract_libs_from_packages(packages: list[dict]) -> dict:
     return {p["name"]: p.get("version", "") for p in packages}
 
 
@@ -41,7 +40,7 @@ def extract_libs_from_toml(path: Path) -> dict:
     return extract_libs_from_packages(data.get("package", []))
 
 
-def parse_conda(pkg_description: dict) -> Tuple[str, str]:
+def parse_conda(pkg_description: dict) -> tuple[str, str]:
     pkg_fullname = pkg_description["conda"].split("/")[-1]
     pkg_name_version = pkg_fullname.rpartition("-")[0]
     name, _, version = pkg_name_version.rpartition("-")
@@ -49,7 +48,7 @@ def parse_conda(pkg_description: dict) -> Tuple[str, str]:
     return name, version
 
 
-def parse_pypi(pkg_description: dict) -> Tuple[str, str]:
+def parse_pypi(pkg_description: dict) -> tuple[str, str]:
     return pkg_description["name"], pkg_description["version"]
 
 
@@ -105,14 +104,14 @@ def extract_libs(project_data: dict, filename: str, filetype: str) -> dict:
 
         return extract_libs_from_txt(path)
     except (IndexError, KeyError, ValueError) as e:
-        raise ValueError(f"Failed reading {filename}: {repr(e)}") from e
+        raise ValueError(f"Failed reading {filename}: {e!r}") from e
 
 
 def is_from_lock_file(deps: dict) -> bool:
     return any(deps["source"] == s for s in set(patterns.keys()))
 
 
-def get_workspace_members(data: dict) -> List[str]:
+def get_workspace_members(data: dict) -> list[str]:
     return data.get("manifest", {}).get("members", [])
 
 
@@ -137,7 +136,7 @@ def pick_package_sub_deps(package: dict) -> list:
     package_sub_deps = package.get("dependencies", [])
 
     package_optional_deps_section = package.get("optional-dependencies", {})
-    package_optional_deps: List[dict] = sum(package_optional_deps_section.values(), [])
+    package_optional_deps: list[dict] = sum(package_optional_deps_section.values(), [])
 
     return package_sub_deps + package_optional_deps
 
@@ -174,6 +173,6 @@ def extract_workspace_member_libs(data: dict, project_data: dict) -> dict:
         packages = pick_packages(data, member_name, [])
         extracted = extract_libs_from_packages(packages)
     except KeyError as e:
-        raise ValueError(f"Failed parsing lock-file data: {repr(e)}") from e
+        raise ValueError(f"Failed parsing lock-file data: {e!r}") from e
 
     return {k: v for k, v in extracted.items() if k != member_name}

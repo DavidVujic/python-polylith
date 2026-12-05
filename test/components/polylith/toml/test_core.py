@@ -154,7 +154,7 @@ def test_get_hatch_package_includes_from_default_when_in_both():
 def test_parse_pep_621_project_dependencies():
     expected_pep_621 = {
         **expected_dependencies,
-        **{"typing_extensions": "<4.7; python_version > '3.9'"},
+        "typing_extensions": "<4.7; python_version > '3.9'",
     }
     data = tomlkit.loads(pep_621_toml_deps)
 
@@ -164,7 +164,7 @@ def test_parse_pep_621_project_dependencies():
 
 
 def test_parse_poetry_project_dependencies():
-    expected = {**expected_dependencies, **{"python": "^3.10"}}
+    expected = {**expected_dependencies, "python": "^3.10"}
     extra = {
         "typing_extensions-python>=3.8,<3.9": "<4.14",
         "typing_extensions-python>=3.9": "*",

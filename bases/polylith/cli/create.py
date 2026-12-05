@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Annotated
 
 from polylith import interactive, project
 from polylith.bricks import create_base, create_component
@@ -6,7 +7,6 @@ from polylith.cli import options
 from polylith.commands.create import create
 from polylith.workspace.create import create_workspace
 from typer import Exit, Option, Typer
-from typing_extensions import Annotated
 
 app = Typer()
 

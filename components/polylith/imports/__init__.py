@@ -17,15 +17,15 @@ from polylith.imports.usages import (
 )
 
 __all__ = [
-    "extract_brick_imports",
-    "extract_brick_imports_with_namespaces",
+    "SYMBOLS",
     "extract_api",
     "extract_api_part",
+    "extract_brick_imports",
+    "extract_brick_imports_with_namespaces",
     "extract_top_ns",
     "fetch_all_imports",
     "fetch_brick_import_usages",
     "fetch_excluded_imports",
     "list_imports",
     "parse_module",
-    "SYMBOLS",
 ]
