@@ -33,17 +33,15 @@ def parse_imports(node: ast.AST) -> list[str]:
     return []
 
 
+
 def find_type_checking_body(node: ast.If) -> list[ast.stmt]:
     if isinstance(node.test, ast.Name) and node.test.id == type_checking:
         return node.body
 
-    if (
-        isinstance(node.test, ast.Attribute)
-        and node.test.attr == type_checking
-        and isinstance(node.test.value, ast.Name)
-        and node.test.value.id == typing_ns
-    ):
-        return node.body
+    # ruff: noqa: SIM102
+    if isinstance(node.test, ast.Attribute) and node.test.attr == type_checking:
+        if isinstance(node.test.value, ast.Name) and node.test.value.id == typing_ns:
+            return node.body
 
     return []
 
