@@ -33,7 +33,6 @@ def parse_imports(node: ast.AST) -> list[str]:
     return []
 
 
-
 def find_type_checking_body(node: ast.If) -> list[ast.stmt]:
     if isinstance(node.test, ast.Name) and node.test.id == type_checking:
         return node.body
