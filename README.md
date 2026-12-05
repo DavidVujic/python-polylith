@@ -29,7 +29,7 @@ Python code - the bricks - is separated from the infrastructure and the actual b
 
 ### Use cases
 
-#### Microservices and apps :thumbsup:
+#### Microservices and apps
 The main use case is to support having one or more microservices (or apps) in a Monorepo, and share code between the services.
 
 #### Libraries
@@ -40,7 +40,7 @@ More details about how to package libraries in the docs about [Packaging & deplo
 Have a look at the [Python-specific documentation](https://davidvujic.github.io/python-polylith-docs/).
 You will find installation, setup, usage guides, examples and more.
 
-## Python Monorepos with Polylith :snake:
+## Python Monorepos with Polylith
 You can use Polylith with Poetry, Hatch, PDM, Rye, Maturin, Pixi, uv and Pantsbuild.
 This repo contains a Poetry plugin, a standalone CLI and build hooks.
 
@@ -57,14 +57,14 @@ The Hatch Build Hook adds build-specific support (also for uv, Rye, Pixi and Pan
 The PDM Build Hook for _projects_ adds build-specific support for PDM.
 The PDM Build Hook for the _workspace_ makes the virtual environment aware of the way Polylith organizes code (i.e. the bases and components folders).
 
-## :sparkles: Examples and Production systems :sparkles:
+## Examples and Production systems
 There's example Polylith repositories for:
+- [uv](https://github.com/DavidVujic/python-polylith-example-uv)
 - [Poetry](https://github.com/DavidVujic/python-polylith-example)
 - [Hatch](https://github.com/DavidVujic/python-polylith-example-hatch)
 - [PDM](https://github.com/DavidVujic/python-polylith-example-pdm)
 - [Rye](https://github.com/DavidVujic/python-polylith-example-rye)
 - [Pants](https://github.com/DavidVujic/python-polylith-example-pants)
-- [uv](https://github.com/DavidVujic/python-polylith-example-uv)
 
 The repositories are example __Python__ setups of the Polylith Architecture.
 You will find examples of sharing code between different kind of projects,
@@ -92,17 +92,19 @@ There's __more examples__ and production systems in the [documentation](https://
 - __Talk Python To Me__: [Monorepos in Python](https://talkpython.fm/episodes/show/399/monorepos-in-python)
 
 ## Articles
-- [The last Python Architecture you will ever need?](https://davidvujic.blogspot.com/2022/11/the-last-python-architecture-you-will-ever-need.html)
-- [A Fresh Take on Monorepos in Python](https://davidvujic.blogspot.com/2022/02/a-fresh-take-on-monorepos-in-python.html)
-- [A simple & scalable Python project structure](https://davidvujic.blogspot.com/2022/08/a-simple-scalable-python-project.html)
-- [Aws CDK App with polylith code architecture](https://dev.to/ybenitezf/aws-cdk-app-with-polylith-code-architecture-30e3) by Yoel Benítez Fonseca
-- [GCP Cloud Functions with Python and Polylith](https://davidvujic.blogspot.com/2023/07/gcp-cloud-functions-with-python-and-polylith.html)
-- [Python FastAPI Microservices with Polylith](https://davidvujic.blogspot.com/2023/07/python-fastapi-microservices-with-polylith.html)
-- [Kafka messaging with Python & Polylith](https://davidvujic.blogspot.com/2023/08/kafka-messaging-with-python-and-polylith.html)
-- [Runestone Monorepo and Server Structure](https://medium.com/@thaopham03/runestone-monorepo-and-server-structure-0754dbc52f48) by Minh-Thao Pham
-- [Python Monorepo Visualization](https://davidvujic.blogspot.com/2024/02/python-monorepo-visualization.html)
-- [Simple Kubernetes in Python Monorepos](https://davidvujic.blogspot.com/2024/08/simple-kubernetes-in-python-monorepos.html)
+- [An Agent- and Human-friendly Architecture](https://davidvujic.blogspot.com/2026/06/an-agent-and-human-friendly-architecture.html)
+- [What about team ownership?](https://davidvujic.blogspot.com/2026/11/what-about-team-ownership.html)
 - [Moving all our Python code to a monorepo: pytendi](https://attendi.nl/moving-all-our-python-code-to-a-monorepo-pytendi/) by Omar Elbaghdadi
+- [Simple Kubernetes in Python Monorepos](https://davidvujic.blogspot.com/2024/08/simple-kubernetes-in-python-monorepos.html)
+- [Python Monorepo Visualization](https://davidvujic.blogspot.com/2024/02/python-monorepo-visualization.html)
+- [Runestone Monorepo and Server Structure](https://medium.com/@thaopham03/runestone-monorepo-and-server-structure-0754dbc52f48) by Minh-Thao Pham
+- [Kafka messaging with Python & Polylith](https://davidvujic.blogspot.com/2023/08/kafka-messaging-with-python-and-polylith.html)
+- [Python FastAPI Microservices with Polylith](https://davidvujic.blogspot.com/2023/07/python-fastapi-microservices-with-polylith.html)
+- [GCP Cloud Functions with Python and Polylith](https://davidvujic.blogspot.com/2023/07/gcp-cloud-functions-with-python-and-polylith.html)
+- [Aws CDK App with polylith code architecture](https://dev.to/ybenitezf/aws-cdk-app-with-polylith-code-architecture-30e3) by Yoel Benítez Fonseca
+- [A simple & scalable Python project structure](https://davidvujic.blogspot.com/2022/08/a-simple-scalable-python-project.html)
+- [A Fresh Take on Monorepos in Python](https://davidvujic.blogspot.com/2022/02/a-fresh-take-on-monorepos-in-python.html)
+- [The last Python Architecture you will ever need?](https://davidvujic.blogspot.com/2022/11/the-last-python-architecture-you-will-ever-need.html)
 
 ## Repo Visualization
 A visualization of this repo (that itself is a Polylith workspace) using the `poly info` command.
