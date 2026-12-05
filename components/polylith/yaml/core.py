@@ -10,4 +10,4 @@ def load_yaml(path: Path) -> dict:
         try:
             return yaml.safe_load(f)
         except yaml.YAMLError as e:
-            raise ValueError(f"Failed loading {path}: {repr(e)}") from e
+            raise ValueError(f"Failed loading {path}: {e!r}") from e

@@ -14,17 +14,14 @@ dependencies = [
     "hatchling",
     "typer",
     "pyyaml",
-    "typing_extensions"
 ]
 
 [dependency-groups]
 dev = [
-    "black",
-    "isort",
     "mypy",
-    "flake8",
     "pytest",
-    "types-pyyaml"
+    "types-pyyaml",
+    "ruff"
 ]
 
 [project.urls]
@@ -79,9 +76,6 @@ packages = [
     { include = "polylith/workspace", from = "components" },
     { include = "development" },
 ]
-
-[tool.isort]
-profile = "black"
 
 [tool.pytest.ini_options]
 addopts = "-sv"

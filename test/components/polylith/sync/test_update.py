@@ -1,11 +1,10 @@
 from pathlib import Path
-from typing import Union
 
 import tomlkit
 from polylith.sync import update
 
 
-def parse(data: Union[str, None]) -> dict:
+def parse(data: str | None) -> dict:
     parsed = tomlkit.parse(data) if data else {}
 
     return parsed or {}
@@ -117,19 +116,19 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 """
 
-hatchling_project_data = """\
-{build_system}
+hatchling_project_data = f"""\
+{hatchling_build_system}
 
 [tool.polylith.bricks]
 "bases/hello/first" = "hello/first"
-""".format(build_system=hatchling_build_system)
+"""
 
-hatch_specific_project_data = """\
-{build_system}
+hatch_specific_project_data = f"""\
+{hatchling_build_system}
 
 [tool.hatch.build.force-include]
 "bases/hello/first" = "hello/first"
-""".format(build_system=hatchling_build_system)
+"""
 
 
 def test_generate_updated_poetry_project():

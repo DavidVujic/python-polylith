@@ -1,10 +1,12 @@
+# ruff: noqa: RUF012
 from functools import partial
 from pathlib import Path
 
-from poetry.console.commands.command import Command
 from polylith import commands, configuration, info, repo
 from polylith.poetry import internals
 from polylith.poetry.commands import command_options
+
+from poetry.console.commands.command import Command
 
 
 class CheckCommand(Command):
@@ -27,10 +29,10 @@ class CheckCommand(Command):
         dists_fn = partial(internals.distributions, root)
 
         options = {
-            "verbose": True if self.option("verbose") else False,
+            "verbose": bool(self.option("verbose")),
             "short": False,
-            "quiet": True if self.option("quiet") else False,
-            "strict": True if self.option("strict") else False,
+            "quiet": bool(self.option("quiet")),
+            "strict": bool(self.option("strict")),
             "alias": self.option("alias") or [],
             "dists_fn": dists_fn,
         }

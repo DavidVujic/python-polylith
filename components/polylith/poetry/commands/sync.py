@@ -1,8 +1,9 @@
 from pathlib import Path
 
-from poetry.console.commands.command import Command
 from polylith import commands, configuration, info, repo
 from polylith.poetry.internals import filter_projects_data
+
+from poetry.console.commands.command import Command
 
 
 class SyncCommand(Command):

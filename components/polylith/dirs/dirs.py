@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List
 
 from polylith import configuration
 from polylith.files import create_file
@@ -36,11 +35,11 @@ def get_component_dirs(root: Path, top_dir, ns) -> list:
 
 def get_components_data(
     root: Path, ns: str, top_dir: str = components_dir
-) -> List[dict]:
+) -> list[dict]:
     dirs = get_component_dirs(root, top_dir, ns)
 
     return [{"name": d.name} for d in dirs]
 
 
-def get_bases_data(path: Path, ns: str) -> List[dict]:
+def get_bases_data(path: Path, ns: str) -> list[dict]:
     return get_components_data(path, ns, bases_dir)

@@ -1,7 +1,7 @@
 from functools import reduce
 from io import StringIO
 from pathlib import Path
-from typing import Tuple, cast
+from typing import cast
 
 from polylith.reporting import theme
 from rich.console import Console
@@ -10,7 +10,7 @@ from rich.table import Table
 replacements = {"\u2714": "X", "\U0001f448": "<-", "\U0001f449": "->"}
 
 
-def replace_char(data: str, pair: Tuple[str, str]) -> str:
+def replace_char(data: str, pair: tuple[str, str]) -> str:
     return str.replace(data, *pair)
 
 

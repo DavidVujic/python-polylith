@@ -1,7 +1,9 @@
+# ruff: noqa: RUF012
 from cleo.helpers import option
-from poetry.console.commands.command import Command
 from polylith import commands
 from polylith.poetry.commands import command_options
+
+from poetry.console.commands.command import Command
 
 
 class DiffCommand(Command):

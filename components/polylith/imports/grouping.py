@@ -1,7 +1,4 @@
-from typing import Set, Union
-
-
-def only_brick_imports(imports: Set[str], top_ns: str) -> Set[str]:
+def only_brick_imports(imports: set[str], top_ns: str) -> set[str]:
     return {i for i in imports if i == top_ns or i.startswith(f"{top_ns}.")}
 
 
@@ -9,13 +6,13 @@ def only_bricks(import_data: dict, top_ns: str) -> dict:
     return {k: only_brick_imports(v, top_ns) for k, v in import_data.items()}
 
 
-def brick_import_to_name(brick_import: str) -> Union[str, None]:
+def brick_import_to_name(brick_import: str) -> str | None:
     parts = brick_import.split(".")
 
     return parts[1] if len(parts) > 1 else None
 
 
-def only_brick_name(brick_imports: Set[str]) -> Set:
+def only_brick_name(brick_imports: set[str]) -> set:
     res = {brick_import_to_name(i) for i in brick_imports}
 
     return {i for i in res if i}

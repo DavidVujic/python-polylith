@@ -1,5 +1,6 @@
-from poetry.console.commands.command import Command
 from polylith.commands.create import create
+
+from poetry.console.commands.command import Command
 
 
 def try_create(command: Command, fn) -> int:

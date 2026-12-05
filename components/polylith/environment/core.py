@@ -1,16 +1,15 @@
 from pathlib import Path
-from typing import Set
 
 from polylith import configuration, toml
 
 
-def paths_from_config(ns: str, data: dict) -> Set[str]:
+def paths_from_config(ns: str, data: dict) -> set[str]:
     packages = toml.get_project_package_includes(ns, data)
 
     return {p["from"] for p in packages}
 
 
-def parse_paths(root: Path, theme: str, ns: str, data: dict) -> Set[str]:
+def parse_paths(root: Path, theme: str, ns: str, data: dict) -> set[str]:
     defaults = {"bases", "components"}
 
     paths = defaults if theme == "loose" else paths_from_config(ns, data)
@@ -18,15 +17,14 @@ def parse_paths(root: Path, theme: str, ns: str, data: dict) -> Set[str]:
     return {(root / p).as_posix() for p in paths}
 
 
-def write_pth_file(target_dir: Path, paths: Set[str]) -> None:
+def write_pth_file(target_dir: Path, paths: set[str]) -> None:
     filepath = target_dir / "polylith_workspace.pth"
 
     if filepath.exists():
         return
 
     with open(filepath, "w") as f:
-        for p in paths:
-            f.write(f"{p}\n")
+        f.writelines(f"{p}\n" for p in paths)
 
 
 def add_paths(config_data: dict, target_dir: Path, root: Path) -> None:

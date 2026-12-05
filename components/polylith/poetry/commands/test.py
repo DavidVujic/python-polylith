@@ -1,9 +1,11 @@
+# ruff: noqa: RUF012
 from pathlib import Path
 
 from cleo.helpers import option
-from poetry.console.commands.command import Command
 from polylith import commands, configuration, diff, repo
 from polylith.poetry.commands import command_options
+
+from poetry.console.commands.command import Command
 
 
 class TestDiffCommand(Command):

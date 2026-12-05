@@ -79,8 +79,10 @@ Python triggers `parent.__init__` whenever any submodule of `parent` is imported
 
    ```python
    # Before: parent/__init__.py imports everything eagerly
-   from parent.command_handler import CommandHandler  # triggers handler → new_component cycle
-   
+   from parent.command_handler import (
+       CommandHandler,
+   )  # triggers handler → new_component cycle
+
    # After: remove from __init__.py, callers import directly
    from parent.command_handler import CommandHandler  # in the base that needs it
    ```
@@ -110,9 +112,13 @@ def init(config, *, extra_loggers=None, cache_logger_on_first_use=False):
         loggers.update(extra_loggers)
     ...
 
+
 # Project A base:
-init(config, extra_loggers={"httpx": {...}, "backoff": {...}},
-     cache_logger_on_first_use=config.LOG_CACHE_LOGGER_ON_FIRST_USE)
+init(
+    config,
+    extra_loggers={"httpx": {...}, "backoff": {...}},
+    cache_logger_on_first_use=config.LOG_CACHE_LOGGER_ON_FIRST_USE,
+)
 
 # Project B base:
 init(config, extra_loggers={"confluent_kafka_helpers": {...}})

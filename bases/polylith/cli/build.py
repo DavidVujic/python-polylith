@@ -1,10 +1,10 @@
 from pathlib import Path
+from typing import Annotated
 
 import tomlkit
 from polylith import building, repo, toml
 from polylith.cli import options
 from typer import Exit, Typer
-from typing_extensions import Annotated
 
 app = Typer()
 

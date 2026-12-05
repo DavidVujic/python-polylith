@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import List, Set
 
 from polylith import configuration, info
 
 
-def filter_by(projects_data: List[dict], key: str, values: Set[str]) -> List[dict]:
+def filter_by(projects_data: list[dict], key: str, values: set[str]) -> list[dict]:
     return (
         [p for p in projects_data if p[key].intersection(values)]
         if values

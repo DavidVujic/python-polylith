@@ -18,7 +18,8 @@ template_data = {
 def with_optionals(description_field: str, authors_field: str) -> dict:
     return {
         **template_data,
-        **{"description": description_field, "authors": authors_field},
+        "description": description_field,
+        "authors": authors_field,
     }
 
 
