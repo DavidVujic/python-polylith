@@ -18,7 +18,7 @@ class DiffCommand(Command):
         ),
         option(
             long_name="deps",
-            description="Print bricks that depend on the changes. Use with --bricks.",
+            description="Print bricks that depend on the changes.",
             flag=True,
         ),
         option(

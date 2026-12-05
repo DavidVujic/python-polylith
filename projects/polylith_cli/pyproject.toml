@@ -1,6 +1,6 @@
 [project]
 name = "polylith-cli"
-version = "1.56.0"
+version = "1.57.0"
 description = "Python tooling support for the Polylith Architecture"
 authors = [{ name = "David Vujic" }]
 readme = "README.md"

@@ -129,9 +129,7 @@ def diff_command(
     since: Annotated[str, Option(help="Changed since a specific tag.")] = "",
     short: Annotated[bool, options.short] = False,
     bricks: Annotated[bool, Option(help="Print changed bricks.")] = False,
-    deps: Annotated[
-        bool, Option(help="Print bricks that depend on changes. Use with --bricks.")
-    ] = False,
+    deps: Annotated[bool, Option(help="Print bricks that depend on changes.")] = False,
     teams: Annotated[bool, options.team] = False,
 ):
     """Shows changed bricks compared to the latest git tag."""
