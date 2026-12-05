@@ -90,7 +90,8 @@ def get_latest_tag(root: Path, key: str | None) -> str | None:
 
     res = subprocess.run(
         ["git", "tag", "-l"] + sorting_options + [f"{tag_pattern}"],
-        check=False, capture_output=True,
+        check=False,
+        capture_output=True,
     )
 
     return next(iter(res.stdout.decode("utf-8").split()), None)
@@ -99,7 +100,8 @@ def get_latest_tag(root: Path, key: str | None) -> str | None:
 def get_files(tag: str) -> list[Path]:
     res = subprocess.run(
         ["git", "diff", tag, "--stat", "--name-only"],
-        check=False, capture_output=True,
+        check=False,
+        capture_output=True,
     )
 
     return [Path(p) for p in res.stdout.decode("utf-8").split()]

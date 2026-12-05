@@ -137,7 +137,9 @@ def pick_package_sub_deps(package: dict) -> list:
     package_sub_deps = package.get("dependencies", [])
 
     package_optional_deps_section = package.get("optional-dependencies", {})
-    package_optional_deps: list[dict] = reduce(operator.iadd, package_optional_deps_section.values(), [])
+    package_optional_deps: list[dict] = reduce(
+        operator.iadd, package_optional_deps_section.values(), []
+    )
 
     return package_sub_deps + package_optional_deps
 
