@@ -33,7 +33,7 @@ def load_root_project_config(path: Path) -> tomlkit.TOMLDocument:
 def has_workspace_config(data: tomlkit.TOMLDocument) -> bool:
     ns = data.get("tool", {}).get("polylith", {}).get("namespace")
 
-    return True if ns else False
+    return bool(ns)
 
 
 @lru_cache

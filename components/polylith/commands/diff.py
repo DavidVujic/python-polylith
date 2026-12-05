@@ -1,3 +1,5 @@
+import functools
+import operator
 from pathlib import Path
 
 from polylith import configuration, deps, diff, info, repo
@@ -18,7 +20,7 @@ def get_projects_data(root: Path, ns: str) -> list[dict]:
 def flatten_bricks(projects_data: list[dict], brick_type: str) -> set[str]:
     matrix = [p[brick_type] for p in projects_data]
 
-    flattened: list[str] = sum(matrix, [])
+    flattened: list[str] = functools.reduce(operator.iadd, matrix, [])
 
     return set(flattened)
 
@@ -31,7 +33,7 @@ def flatten_dependent_bricks(
         for brick in changed_bricks
     ]
 
-    flattened: list[str] = sum(matrix, [])
+    flattened: list[str] = functools.reduce(operator.iadd, matrix, [])
     filtered = set(flattened).difference(changed_bricks)
 
     return filtered

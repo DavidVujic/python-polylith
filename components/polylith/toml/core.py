@@ -1,3 +1,4 @@
+import operator
 import re
 import sys
 from functools import lru_cache, reduce
@@ -127,7 +128,7 @@ def get_project_package_includes(namespace: str, data) -> list[dict]:
         else get_project_packages_from_polylith_section(data)
     )
 
-    return [transform_to_package(namespace, key) for key in includes.keys()]
+    return [transform_to_package(namespace, key) for key in includes]
 
 
 def parse_pep_621_dependency(dep: str) -> dict:
@@ -142,7 +143,7 @@ def parse_pep_621_dependency(dep: str) -> dict:
 def _parse_poetry_complex_dependency(k: str, v: Any) -> dict:
     if not isinstance(v, dict):
         message = f"Unexpected dependency format. {k}: {v}"
-        raise ValueError(message)
+        raise TypeError(message)
 
     extras = sorted(v.get("extras") or [])
     version = v.get("version") or ""
@@ -175,7 +176,7 @@ def get_pep_621_optional_dependencies(data) -> list[str]:
     groups = data["project"].get("optional-dependencies", {})
     matrix = list(groups.values()) if isinstance(groups, dict) else []
 
-    return sum(matrix, [])
+    return reduce(operator.iadd, matrix, [])
 
 
 def parse_project_dependencies(data) -> dict:

@@ -1,3 +1,4 @@
+# ruff: noqa: RUF012
 from pathlib import Path
 
 from cleo.helpers import option

@@ -1,3 +1,4 @@
+# ruff: noqa: RUF012
 from pathlib import Path
 
 from polylith import commands, configuration, repo
@@ -18,7 +19,7 @@ class InfoCommand(Command):
     ]
 
     def handle(self) -> int:
-        short = True if self.option("short") else False
+        short = bool(self.option("short"))
         save = self.option("save")
 
         root = repo.get_workspace_root(Path.cwd())

@@ -1,3 +1,4 @@
+# ruff: noqa: RUF012
 from cleo.helpers import option
 from polylith import commands
 from polylith.poetry.commands import command_options

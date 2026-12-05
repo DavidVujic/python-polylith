@@ -1,3 +1,4 @@
+import operator
 from functools import reduce
 from pathlib import Path
 
@@ -56,10 +57,10 @@ def extract_libs_from_yaml(path: Path) -> dict:
     data = load_yaml(path)
     pkgs = data["packages"]
 
-    conda_pkgs = [parse_conda(p) for p in pkgs if "conda" in p.keys()]
+    conda_pkgs = [parse_conda(p) for p in pkgs if "conda" in p]
     conda_d = dict(conda_pkgs)
 
-    pypi_pkgs = [parse_pypi(p) for p in pkgs if "pypi" in p.keys()]
+    pypi_pkgs = [parse_pypi(p) for p in pkgs if "pypi" in p]
     pypi_d = dict(pypi_pkgs)
 
     return {**conda_d, **pypi_d}
@@ -136,7 +137,7 @@ def pick_package_sub_deps(package: dict) -> list:
     package_sub_deps = package.get("dependencies", [])
 
     package_optional_deps_section = package.get("optional-dependencies", {})
-    package_optional_deps: list[dict] = sum(package_optional_deps_section.values(), [])
+    package_optional_deps: list[dict] = reduce(operator.iadd, package_optional_deps_section.values(), [])
 
     return package_sub_deps + package_optional_deps
 
@@ -149,7 +150,7 @@ def pick_packages(data: dict, name: str, picked: list) -> list:
     sub_deps = pick_package_sub_deps(package)
     nested_deps = [pick_packages(data, p["name"], picked + [package]) for p in sub_deps]
 
-    flattened = sum(nested_deps, [])
+    flattened = reduce(operator.iadd, nested_deps, [])
 
     return [package] + flattened if flattened else [package]
 

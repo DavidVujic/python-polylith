@@ -69,7 +69,7 @@ def check_libs_versions(
             libraries, development_data, projects_data, options
         )
 
-    return False if libraries else True
+    return not libraries
 
 
 def run_each(

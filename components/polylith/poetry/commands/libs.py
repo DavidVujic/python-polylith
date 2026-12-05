@@ -1,3 +1,4 @@
+# ruff: noqa: RUF012
 from functools import partial
 from pathlib import Path
 

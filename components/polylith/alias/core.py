@@ -1,3 +1,4 @@
+import operator
 from functools import reduce
 
 
@@ -27,6 +28,6 @@ def pick(aliases: dict[str, list[str]], keys: set) -> set:
 
     matrix = [v for k, v in aliases.items() if _normalized_name(k) in normalized_keys]
 
-    flattened: list = sum(matrix, [])
+    flattened: list = reduce(operator.iadd, matrix, [])
 
     return set(flattened)
