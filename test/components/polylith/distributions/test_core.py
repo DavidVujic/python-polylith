@@ -1,5 +1,4 @@
 import importlib.metadata
-import sys
 
 import pytest
 from polylith import distributions
@@ -108,7 +107,6 @@ def test_distribution_sub_packages():
     assert expected_sub_package in res[expected_dist]
 
 
-@pytest.mark.skipif(sys.version_info < (3, 10), reason="requires python3.10 or higher")
 def test_package_distributions_returning_top_namespace(setup, monkeypatch):
     fake_dists = {
         "something": ["something-subnamespace"],
@@ -133,12 +131,3 @@ def test_package_distributions_returning_top_namespace(setup, monkeypatch):
     res = distributions.core.get_packages_distributions(fake_project_deps)
 
     assert res == {"google", "opentelemetry", "something"}
-
-
-@pytest.mark.skipif(sys.version_info > (3, 9), reason="asserting python3.9 and lower")
-def test_package_distributions_returning_empty_set():
-    fake_project_deps = {"something-subnamespace"}
-
-    res = distributions.core.get_packages_distributions(fake_project_deps)
-
-    assert res == set()
