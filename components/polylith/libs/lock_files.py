@@ -152,7 +152,7 @@ def pick_packages(data: dict, name: str, picked: list) -> list:
     sub_deps = pick_package_sub_deps(package)
     nested_deps = [pick_packages(data, p["name"], picked + [package]) for p in sub_deps]
 
-    flattened = reduce(operator.iadd, nested_deps, [])
+    flattened: list = reduce(operator.iadd, nested_deps, [])
 
     return [package] + flattened if flattened else [package]
 
