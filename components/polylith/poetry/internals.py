@@ -1,10 +1,10 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import List, Union
 
 from poetry.factory import Factory
 from poetry.poetry import Poetry
 from poetry.utils.env import EnvManager
+
 from polylith import project
 
 
@@ -48,13 +48,13 @@ def merge_project_data(project_data: dict) -> dict:
     third_party_libs = find_third_party_libs(path)
     return {
         **project_data,
-        **{"deps": {"items": third_party_libs, "source": "poetry.lock"}},
+        "deps": {"items": third_party_libs, "source": "poetry.lock"},
     }
 
 
 def filter_projects_data(
-    poetry: Poetry, directory: Union[str, None], projects_data: List[dict]
-) -> List[dict]:
+    poetry: Poetry, directory: str | None, projects_data: list[dict]
+) -> list[dict]:
     if not directory:
         return projects_data
 

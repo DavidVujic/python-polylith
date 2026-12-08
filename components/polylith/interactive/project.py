@@ -1,17 +1,17 @@
 import difflib
 from pathlib import Path
-from typing import List, Set, Union
 
-from polylith import configuration, info, repo, sync
-from polylith.reporting import theme
 from rich.console import Console
 from rich.padding import Padding
 from rich.prompt import Confirm, Prompt
 
+from polylith import configuration, info, repo, sync
+from polylith.reporting import theme
+
 console = Console(theme=theme.poly_theme)
 
 
-def create_added_brick_message(bricks: Set[str], tag: str, project_name: str) -> str:
+def create_added_brick_message(bricks: set[str], tag: str, project_name: str) -> str:
     number_of_bricks = len(bricks)
     plural = "s" if number_of_bricks > 1 else ""
 
@@ -45,7 +45,7 @@ def confirmation(diff: dict, project_name: str) -> None:
     console.print(components_message)
 
 
-def sort_bases_by_closest_match(bases: Set[str], name: str) -> List[str]:
+def sort_bases_by_closest_match(bases: set[str], name: str) -> list[str]:
     closest = difflib.get_close_matches(name, bases, cutoff=0.3)
 
     rest = sorted([b for b in bases if b not in closest])
@@ -57,8 +57,8 @@ def choose_base_for_project(
     root: Path,
     ns: str,
     project_name: str,
-    possible_bases: Set[str],
-) -> Union[str, None]:
+    possible_bases: set[str],
+) -> str | None:
     first, *_ = sort_bases_by_closest_match(possible_bases, project_name)
 
     if not Confirm.ask(
@@ -86,7 +86,7 @@ def add_bricks_to_project(
     root: Path,
     ns: str,
     project_data: dict,
-    possible_bases: Set[str],
+    possible_bases: set[str],
 ) -> None:
     project_name = project_data["name"]
     found_base = choose_base_for_project(root, ns, project_name, possible_bases)

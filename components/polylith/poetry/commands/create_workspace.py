@@ -1,7 +1,9 @@
+# ruff: noqa: RUF012
 from pathlib import Path
 
 from cleo.helpers import option
 from poetry.console.commands.command import Command
+
 from polylith.workspace.create import create_workspace
 
 

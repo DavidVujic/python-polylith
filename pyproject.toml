@@ -14,17 +14,14 @@ dependencies = [
     "hatchling",
     "typer",
     "pyyaml",
-    "typing_extensions"
 ]
 
 [dependency-groups]
 dev = [
-    "black",
-    "isort",
     "mypy",
-    "flake8",
     "pytest",
-    "types-pyyaml"
+    "types-pyyaml",
+    "ruff"
 ]
 
 [project.urls]
@@ -80,11 +77,11 @@ packages = [
     { include = "development" },
 ]
 
-[tool.isort]
-profile = "black"
-
 [tool.pytest.ini_options]
 addopts = "-sv"
+
+[tool.ruff]
+namespace-packages = ["bases/polylith", "components/polylith"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

@@ -2,7 +2,6 @@ import operator
 import shutil
 from functools import reduce
 from pathlib import Path
-from typing import List
 
 from polylith import parsing
 
@@ -12,7 +11,7 @@ def copy_bricks_as_is(bricks: dict, build_dir: Path) -> None:
         parsing.copy_brick(source, brick, build_dir)
 
 
-def copy_and_rewrite(source: str, brick: str, options: dict) -> List[str]:
+def copy_and_rewrite(source: str, brick: str, options: dict) -> list[str]:
     work_dir = options["work_dir"]
     build_dir = options["build_dir"]
     top_ns = options["top_ns"]
@@ -29,13 +28,13 @@ def copy_and_rewrite(source: str, brick: str, options: dict) -> List[str]:
 
 def copy_and_rewrite_bricks(
     bricks: dict, top_ns: str, work_dir: Path, build_dir: Path
-) -> List[str]:
+) -> list[str]:
     ns = parsing.parse_brick_namespace_from_path(bricks)
 
     options = {"ns": ns, "top_ns": top_ns, "work_dir": work_dir, "build_dir": build_dir}
 
     res = [copy_and_rewrite(source, brick, options) for source, brick in bricks.items()]
-    flattened: List[str] = reduce(operator.iadd, res, [])
+    flattened: list[str] = reduce(operator.iadd, res, [])
 
     return sorted(flattened)
 

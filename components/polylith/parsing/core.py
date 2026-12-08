@@ -1,7 +1,6 @@
 import fnmatch
 import shutil
 from pathlib import Path
-from typing import List, Set, Union
 
 from polylith import repo
 
@@ -29,10 +28,10 @@ def any_match(root: Path, patterns: set, name: str, current: Path) -> bool:
     return any(is_match(root, pattern, name, current) for pattern in patterns)
 
 
-def ignore_paths(patterns: Set[str]):
+def ignore_paths(patterns: set[str]):
     root = repo.get_workspace_root(Path.cwd())
 
-    def fn(current_path: str, names: List[str]):
+    def fn(current_path: str, names: list[str]):
         current = Path(current_path).resolve()
 
         return {name for name in names if any_match(root, patterns, name, current)}
@@ -40,7 +39,7 @@ def ignore_paths(patterns: Set[str]):
     return fn
 
 
-def copy_tree(source: str, destination: str, patterns: Set[str]) -> Path:
+def copy_tree(source: str, destination: str, patterns: set[str]) -> Path:
     is_paths = any("/" in p for p in patterns)
     fn = ignore_paths(patterns) if is_paths else shutil.ignore_patterns(*patterns)
 
@@ -53,7 +52,7 @@ def copy_brick(
     source: str,
     brick: str,
     destination_dir: Path,
-    exclude_patterns: Union[set, None] = None,
+    exclude_patterns: set | None = None,
 ) -> Path:
     destination = Path(destination_dir / brick).as_posix()
 

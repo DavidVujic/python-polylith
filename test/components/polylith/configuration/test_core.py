@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List, Optional, Tuple
 
 import pytest
 import tomlkit
@@ -38,12 +37,12 @@ team-three = ["the-accounting-project", "other-handler-project"]
 """
 
 
-def _to_toml_str_list(values: List[str]) -> str:
+def _to_toml_str_list(values: list[str]) -> str:
     comma_separated = ",".join([f'"{v}"' for v in values or []])
     return f"[{comma_separated}]"
 
 
-def _tag_sorting(values: Optional[List[str]]) -> str:
+def _tag_sorting(values: list[str] | None) -> str:
     if not values:
         return ""
     return f"sorting = {_to_toml_str_list(values)}"
@@ -51,7 +50,7 @@ def _tag_sorting(values: Optional[List[str]]) -> str:
 
 @pytest.fixture
 def use_fake(monkeypatch):
-    def patch(theme: str, tag_sorting: Optional[List[str]] = None):
+    def patch(theme: str, tag_sorting: list[str] | None = None):
         config = config_template.format(
             theme=theme, tag_sorting=_tag_sorting(tag_sorting)
         )
@@ -126,7 +125,7 @@ def test_get_theme(use_loose):
     assert res == "loose"
 
 
-def _get_structure(path: Path) -> Tuple[str, str, str]:
+def _get_structure(path: Path) -> tuple[str, str, str]:
     brick = core.get_brick_structure_from_config(path)
     test = core.get_tests_structure_from_config(path)
     resources = core.get_resources_structure_from_config(path)

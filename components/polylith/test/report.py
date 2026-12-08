@@ -1,13 +1,12 @@
-from typing import List, Set
-
-from polylith import info
-from polylith.reporting import theme
 from rich.console import Console
 from rich.padding import Padding
 
+from polylith import info
+from polylith.reporting import theme
+
 
 def print_report_summary(
-    projects_data: List[dict], bases: Set[str], components: Set[str], tag: str
+    projects_data: list[dict], bases: set[str], components: set[str], tag: str
 ) -> None:
     console = Console(theme=theme.poly_theme)
 
@@ -27,7 +26,7 @@ def print_report_summary(
     console.print(f"[base]Affected bases[/]: [data]{number_of_bases}[/]")
 
 
-def print_detected_changes(changes: List[str], options: dict):
+def print_detected_changes(changes: list[str], options: dict):
     short = options.get("short", False)
 
     if not changes:
@@ -44,7 +43,7 @@ def print_detected_changes(changes: List[str], options: dict):
 
 
 def print_projects_affected_by_changes(
-    projects_data: List[dict], options: dict
+    projects_data: list[dict], options: dict
 ) -> None:
     sorted_projects = [p["path"].name for p in projects_data]
 
@@ -52,7 +51,7 @@ def print_projects_affected_by_changes(
 
 
 def print_detected_changes_affecting_bricks(
-    bases: Set[str], components: Set[str], options: dict
+    bases: set[str], components: set[str], options: dict
 ) -> None:
     bricks = bases.union(components)
     changes = sorted(bricks)
@@ -61,7 +60,7 @@ def print_detected_changes_affecting_bricks(
 
 
 def print_test_report(
-    projects_data: List[dict], bases: Set[str], components: Set[str], options: dict
+    projects_data: list[dict], bases: set[str], components: set[str], options: dict
 ) -> None:
     b = sorted(bases)
     c = sorted(components)

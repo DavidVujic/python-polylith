@@ -1,6 +1,6 @@
 [project]
 name = "polylith-cli"
-version = "1.57.0"
+version = "1.57.1"
 description = "Python tooling support for the Polylith Architecture"
 authors = [{ name = "David Vujic" }]
 readme = "README.md"
@@ -11,7 +11,6 @@ dependencies = [
     "rich",
     "typer",
     "pyyaml",
-    "typing_extensions"
 ]
 
 [project.urls]

@@ -1,15 +1,15 @@
 import difflib
 from operator import itemgetter
 from pathlib import Path
-from typing import List, Set, Union
 
-from polylith import output, workspace
-from polylith.libs import grouping
-from polylith.reporting import theme
 from rich import box, markup
 from rich.console import Console
 from rich.padding import Padding
 from rich.table import Table
+
+from polylith import output, workspace
+from polylith.libs import grouping
+from polylith.reporting import theme
 
 
 def get_third_party_imports(root: Path, ns: str, project_data: dict) -> dict:
@@ -27,11 +27,11 @@ def get_third_party_imports(root: Path, ns: str, project_data: dict) -> dict:
     return {"bases": bases_imports, "components": components_imports}
 
 
-def flatten_imports(brick_imports: dict, brick: str) -> Set[str]:
+def flatten_imports(brick_imports: dict, brick: str) -> set[str]:
     return set().union(*brick_imports.get(brick, {}).values())
 
 
-def flatten_brick_imports(brick_imports: dict) -> Set[str]:
+def flatten_brick_imports(brick_imports: dict) -> set[str]:
     bases_imports = flatten_imports(brick_imports, "bases")
     components_imports = flatten_imports(brick_imports, "components")
 
@@ -39,8 +39,8 @@ def flatten_brick_imports(brick_imports: dict) -> Set[str]:
 
 
 def filter_close_matches(
-    unknown_imports: Set[str], dependencies: Set[str], cutoff: float
-) -> Set[str]:
+    unknown_imports: set[str], dependencies: set[str], cutoff: float
+) -> set[str]:
     unknowns = {str.lower(u) for u in unknown_imports}
     deps = {str.lower(d).replace("-", "_") for d in dependencies}
 
@@ -49,15 +49,15 @@ def filter_close_matches(
     }
 
 
-def get_unknowns(brick_imports: dict, deps: Set[str]) -> Set[str]:
+def get_unknowns(brick_imports: dict, deps: set[str]) -> set[str]:
     imports = flatten_brick_imports(brick_imports)
 
     return imports.difference(deps)
 
 
 def calculate_diff(
-    brick_imports: dict, deps: Set[str], is_strict: bool = False
-) -> Set[str]:
+    brick_imports: dict, deps: set[str], is_strict: bool = False
+) -> set[str]:
     unknown_imports = get_unknowns(brick_imports, deps)
 
     cutoff = 0.6 if not is_strict else 1
@@ -103,7 +103,7 @@ def print_libs_in_bricks(brick_imports: dict, options: dict) -> None:
 
 def print_missing_installed_libs(
     brick_imports: dict,
-    third_party_libs: Set[str],
+    third_party_libs: set[str],
     project_name: str,
     is_strict: bool = False,
 ) -> bool:
@@ -124,7 +124,7 @@ def print_missing_installed_libs(
     return False
 
 
-def printable_version(version: Union[str, None], is_same_version: bool) -> str:
+def printable_version(version: str | None, is_same_version: bool) -> str:
     ver = version or "-"
     markup = "data" if is_same_version else "bold"
 
@@ -135,7 +135,7 @@ def get_version(lib: str, project_data: dict) -> str:
     return project_data["deps"]["items"].get(lib)
 
 
-def find_version(lib: str, project_data: dict) -> Union[str, None]:
+def find_version(lib: str, project_data: dict) -> str | None:
     return get_version(lib, project_data)
 
 
@@ -157,7 +157,7 @@ def is_same_version(versions: list) -> bool:
 
 def libs_in_projects_table(
     development_data: dict,
-    projects_data: List[dict],
+    projects_data: list[dict],
     libraries: set,
     options: dict,
 ) -> Table:
@@ -188,12 +188,12 @@ def libs_in_projects_table(
     return table
 
 
-def flattened_lib_names(projects_data: List[dict]) -> Set[str]:
+def flattened_lib_names(projects_data: list[dict]) -> set[str]:
     return {k for proj in projects_data for k, _v in proj["deps"]["items"].items()}
 
 
 def print_libs_in_projects(
-    development_data: dict, projects_data: List[dict], options: dict
+    development_data: dict, projects_data: list[dict], options: dict
 ) -> None:
     flattened = flattened_lib_names(projects_data)
 
@@ -214,7 +214,7 @@ def print_libs_in_projects(
 
 
 def has_different_version(
-    lib: str, development_data: dict, projects_data: List[dict]
+    lib: str, development_data: dict, projects_data: list[dict]
 ) -> bool:
     proj_versions = [get_version(lib, p) for p in projects_data]
     dev_version = get_version(lib, development_data)
@@ -223,8 +223,8 @@ def has_different_version(
 
 
 def libs_with_different_versions(
-    development_data: dict, projects_data: List[dict]
-) -> Set[str]:
+    development_data: dict, projects_data: list[dict]
+) -> set[str]:
     flattened = flattened_lib_names(projects_data)
     return {
         f
@@ -234,9 +234,9 @@ def libs_with_different_versions(
 
 
 def print_libs_with_different_versions(
-    libraries: Set[str],
+    libraries: set[str],
     development_data: dict,
-    projects_data: List[dict],
+    projects_data: list[dict],
     options: dict,
 ) -> None:
     if not libraries:

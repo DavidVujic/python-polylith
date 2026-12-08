@@ -1,9 +1,10 @@
 from pathlib import Path
+from typing import Annotated
+
+from typer import Option, Typer
 
 from polylith import commands, configuration, diff, repo
 from polylith.cli import options
-from typer import Option, Typer
-from typing_extensions import Annotated
 
 app = Typer()
 

@@ -1,8 +1,8 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import List, Set, Union
 
 import tomlkit
+
 from polylith import configuration, repo, toml
 from polylith.project import templates
 
@@ -23,19 +23,19 @@ def get_project_name_from_toml(data: dict) -> str:
         raise KeyError(f"Error in {path}") from e
 
 
-def get_project_alias(path: Path, data: dict) -> Union[str, None]:
+def get_project_alias(path: Path, data: dict) -> str | None:
     project_name = get_project_name_from_toml(data)
 
     return configuration.get_project_alias_from_config(path, project_name)
 
 
-def get_project_groups(path: Path, data: dict) -> Set[str]:
+def get_project_groups(path: Path, data: dict) -> set[str]:
     project_name = get_project_name_from_toml(data)
 
     return configuration.get_project_groups_from_config(path, project_name)
 
 
-def get_project_teams(path: Path, data: dict) -> Set[str]:
+def get_project_teams(path: Path, data: dict) -> set[str]:
     project_name = get_project_name_from_toml(data)
 
     return configuration.get_project_teams_from_config(path, project_name)
@@ -60,7 +60,7 @@ def toml_data(path: Path, project_type: str) -> dict:
     return {"toml": get_toml(path), "path": path.parent, "type": project_type}
 
 
-def get_toml_files(root: Path) -> List[dict]:
+def get_toml_files(root: Path) -> list[dict]:
     project_files = get_project_files(root)
 
     proj = [toml_data(p, "project") for p in project_files["projects"]]
@@ -69,7 +69,7 @@ def get_toml_files(root: Path) -> List[dict]:
     return proj + dev
 
 
-def get_packages_for_projects(root: Path) -> List[dict]:
+def get_packages_for_projects(root: Path) -> list[dict]:
     toml_files = get_toml_files(root)
     namespace = configuration.get_namespace_from_config(root)
 

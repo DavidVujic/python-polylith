@@ -1,7 +1,9 @@
+# ruff: noqa: RUF012
 from functools import partial
 from pathlib import Path
 
 from poetry.console.commands.command import Command
+
 from polylith import commands, configuration, info, repo
 from polylith.poetry.commands import command_options
 from polylith.poetry.internals import (

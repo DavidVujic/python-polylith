@@ -1,5 +1,4 @@
 from functools import reduce
-from typing import Set
 
 from polylith import alias
 from polylith.distributions.core import (
@@ -10,7 +9,7 @@ from polylith.distributions.core import (
 )
 
 
-def extract_extras(name: str) -> Set[str]:
+def extract_extras(name: str) -> set[str]:
     chars = ["[", "]"]
     replacement = ","
 
@@ -21,7 +20,7 @@ def extract_extras(name: str) -> Set[str]:
     return {str.strip(p) for p in parts if p}
 
 
-def extract_library_names(deps: dict) -> Set[str]:
+def extract_library_names(deps: dict) -> set[str]:
     names = {k for k, _v in deps["items"].items()}
 
     with_extras = [extract_extras(n) for n in names]
@@ -34,7 +33,7 @@ def known_aliases_and_sub_dependencies(
     library_alias: list,
     options: dict,
     from_lock_file: bool,
-) -> Set[str]:
+) -> set[str]:
     """Collect known aliases (packages) for third-party libraries.
 
     When the library origin is not from a lock-file:

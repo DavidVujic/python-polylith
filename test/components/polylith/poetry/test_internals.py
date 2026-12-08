@@ -13,7 +13,7 @@ def test_find_third_party_libs():
     path = Path.cwd()
     res = internals.find_third_party_libs(path)
 
-    expected = {"rich", "isort", "black"}
+    expected = {"rich", "poetry", "typer"}
 
     assert expected.issubset(res)
 

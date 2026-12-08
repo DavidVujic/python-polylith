@@ -1,45 +1,46 @@
+import functools
+import operator
 from pathlib import Path
-from typing import List, Set, Union
 
 from polylith import configuration, deps, diff, info, repo
 
 
-def get_imports(root: Path, ns: str, bases: Set[str], components: Set[str]) -> dict:
+def get_imports(root: Path, ns: str, bases: set[str], components: set[str]) -> dict:
     brick_imports = deps.get_brick_imports(root, ns, bases, components)
 
     return {**brick_imports["bases"], **brick_imports["components"]}
 
 
-def get_projects_data(root: Path, ns: str) -> List[dict]:
+def get_projects_data(root: Path, ns: str) -> list[dict]:
     data = info.get_projects_data(root, ns)
 
     return [p for p in data if info.is_project(p)]
 
 
-def flatten_bricks(projects_data: List[dict], brick_type: str) -> Set[str]:
+def flatten_bricks(projects_data: list[dict], brick_type: str) -> set[str]:
     matrix = [p[brick_type] for p in projects_data]
 
-    flattened: List[str] = sum(matrix, [])
+    flattened: list[str] = functools.reduce(operator.iadd, matrix, [])
 
     return set(flattened)
 
 
 def flatten_dependent_bricks(
-    changed_bricks: Set[str], bases: Set[str], components: Set[str], import_data: dict
-) -> Set[str]:
+    changed_bricks: set[str], bases: set[str], components: set[str], import_data: dict
+) -> set[str]:
     matrix = [
         deps.sorted_used_by(brick, bases, components, import_data)
         for brick in changed_bricks
     ]
 
-    flattened: List[str] = sum(matrix, [])
+    flattened: list[str] = functools.reduce(operator.iadd, matrix, [])
     filtered = set(flattened).difference(changed_bricks)
 
     return filtered
 
 
 def calculate_dependent_bricks(
-    root: Path, ns: str, projects_data: List[dict], changed_bricks: Set[str]
+    root: Path, ns: str, projects_data: list[dict], changed_bricks: set[str]
 ) -> dict:
     bases = flatten_bricks(projects_data, "bases")
     components = flatten_bricks(projects_data, "components")
@@ -55,12 +56,12 @@ def calculate_dependent_bricks(
     return {"bases": dependent_bases, "components": dependent_components}
 
 
-def _filter_projects_data(projects_data: List[dict], projects: set) -> List[dict]:
+def _filter_projects_data(projects_data: list[dict], projects: set) -> list[dict]:
     return [p for p in projects_data if p["path"].name in projects]
 
 
 def print_detected_project_changes(
-    projects_data: List[dict], changed_projects: List[str], short: bool
+    projects_data: list[dict], changed_projects: list[str], short: bool
 ) -> None:
     changed_projects_data = _filter_projects_data(projects_data, set(changed_projects))
 
@@ -68,7 +69,7 @@ def print_detected_project_changes(
 
 
 def print_diff_details(
-    projects_data: List[dict], bases: list, components: list
+    projects_data: list[dict], bases: list, components: list
 ) -> None:
     projects = diff.collect.get_projects_for_changed_bricks(
         projects_data, bases, components
@@ -131,7 +132,7 @@ def print_views(root: Path, tag: str, options: dict) -> None:
     diff.report.print_changes_usage(dependent_bricks)
 
 
-def run(tag_name: Union[str, None], options: dict):
+def run(tag_name: str | None, options: dict):
     root = repo.get_workspace_root(Path.cwd())
 
     tag = diff.collect.get_latest_tag(root, tag_name) or tag_name

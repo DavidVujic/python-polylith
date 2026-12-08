@@ -1,5 +1,7 @@
+# ruff: noqa: RUF012
 from cleo.helpers import option
 from poetry.console.commands.command import Command
+
 from polylith.bricks import create_component
 from polylith.poetry.commands.create_brick import try_create
 

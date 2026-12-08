@@ -18,12 +18,12 @@ from polylith.repo.repo import (
 )
 
 __all__ = [
-    "get_authors",
-    "get_python_version",
     "bases_dir",
     "components_dir",
     "default_toml",
     "development_dir",
+    "get_authors",
+    "get_python_version",
     "get_workspace_root",
     "is_hatch",
     "is_pdm",

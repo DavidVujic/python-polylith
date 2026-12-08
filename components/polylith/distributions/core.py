@@ -2,7 +2,6 @@ import importlib.metadata
 import pathlib
 import re
 from functools import lru_cache, reduce
-from typing import Dict, List
 
 from polylith.distributions import caching
 
@@ -28,7 +27,7 @@ def map_sub_packages(acc, dist) -> dict:
     return {**acc, **dist_subpackages(dist)}
 
 
-def parsed_namespaces_from_files(dist, name: str) -> List[str]:
+def parsed_namespaces_from_files(dist, name: str) -> list[str]:
     if not caching.exists(name):
         files = dist.files or []
         python_files = [f for f in files if f.suffix == ".py"]
@@ -43,18 +42,18 @@ def parsed_namespaces_from_files(dist, name: str) -> List[str]:
         "..",
     }
 
-    filtered: List[pathlib.PurePosixPath] = caching.get(name)
+    filtered: list[pathlib.PurePosixPath] = caching.get(name)
     top_folders = {f.parts[0] for f in filtered if len(f.parts) > 1}
     namespaces = {t for t in top_folders if t not in to_ignore}
 
     return list(namespaces)
 
 
-def parsed_top_level_namespace(namespaces: List[str]) -> List[str]:
+def parsed_top_level_namespace(namespaces: list[str]) -> list[str]:
     return [str.replace(ns, "/", ".") for ns in namespaces]
 
 
-def top_level_packages(dist, name: str) -> List[str]:
+def top_level_packages(dist, name: str) -> list[str]:
     top_level = dist.read_text("top_level.txt")
 
     namespaces = str.split(top_level or "")
@@ -75,12 +74,12 @@ def map_packages(acc, dist) -> dict:
     return {**acc, **mapped_packages(dist)}
 
 
-def distributions_packages(dists) -> Dict[str, List[str]]:
+def distributions_packages(dists) -> dict[str, list[str]]:
     """Return a mapping of top-level packages to their distributions."""
     return reduce(map_packages, dists, {})
 
 
-def distributions_sub_packages(dists) -> Dict[str, List[str]]:
+def distributions_sub_packages(dists) -> dict[str, list[str]]:
     """Return the dependencies of each distribution."""
     return reduce(map_sub_packages, dists, {})
 

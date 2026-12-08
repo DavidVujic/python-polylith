@@ -1,11 +1,10 @@
-from typing import List
-
-from polylith import output
-from polylith.reporting import theme
 from rich import box
 from rich.console import Console
 from rich.padding import Padding
 from rich.table import Table
+
+from polylith import output
+from polylith.reporting import theme
 
 
 def brick_status(brick, bricks, command: str) -> str:
@@ -37,9 +36,9 @@ def printable_name(project: dict, short: bool) -> str:
 
 
 def build_bricks_in_projects_table(
-    projects_data: List[dict],
-    bases: List[str],
-    components: List[str],
+    projects_data: list[dict],
+    bases: list[str],
+    components: list[str],
     options: dict,
 ) -> Table:
     short = options.get("short", False)
@@ -71,9 +70,9 @@ def build_bricks_in_projects_table(
 
 
 def print_bricks_in_projects(
-    projects_data: List[dict],
-    bases: List[str],
-    components: List[str],
+    projects_data: list[dict],
+    bases: list[str],
+    components: list[str],
     options: dict,
 ) -> None:
     table = build_bricks_in_projects_table(projects_data, bases, components, options)
@@ -88,9 +87,9 @@ def print_bricks_in_projects(
 
 
 def print_workspace_summary(
-    projects_data: List[dict],
-    bases: List[str],
-    components: List[str],
+    projects_data: list[dict],
+    bases: list[str],
+    components: list[str],
     options: dict,
 ) -> None:
     save = options.get("save", False)

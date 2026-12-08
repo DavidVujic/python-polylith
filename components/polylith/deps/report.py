@@ -1,13 +1,13 @@
 from functools import reduce
 from itertools import zip_longest
-from typing import List, Set, Tuple, Union
 
-from polylith import output
-from polylith.reporting import theme
 from rich import box
 from rich.console import Console
 from rich.padding import Padding
 from rich.table import Table
+
+from polylith import output
+from polylith.reporting import theme
 
 
 def to_col(brick: str, tag: str) -> str:
@@ -16,34 +16,34 @@ def to_col(brick: str, tag: str) -> str:
     return f"[{tag}]{name}[/]"
 
 
-def brick_status(bricks: Set[str], brick_name: str, imported: str) -> str:
+def brick_status(bricks: set[str], brick_name: str, imported: str) -> str:
     status = theme.check_emoji if imported in bricks and imported != brick_name else "-"
 
     return f"[data]{status}[/]"
 
 
-def to_row(name: str, tag: str, brick_imports: dict, imported: List[str]) -> List[str]:
+def to_row(name: str, tag: str, brick_imports: dict, imported: list[str]) -> list[str]:
     bricks = brick_imports.get(name) or set()
     statuses = [brick_status(bricks, name, i) for i in imported]
 
     return [f"[{tag}]{name}[/]"] + statuses
 
 
-def flatten_import(acc: Set[str], kv: Tuple[str, Set[str]]) -> set:
+def flatten_import(acc: set[str], kv: tuple[str, set[str]]) -> set:
     key = kv[0]
     values = kv[1]
 
     return set().union(acc, values.difference({key}))
 
 
-def flatten_imports(brick_imports: dict) -> Set[str]:
+def flatten_imports(brick_imports: dict) -> set[str]:
     """Flatten the dict into a set of imports, with the actual brick filtered away when existing as an import"""
     return reduce(flatten_import, brick_imports.items(), set())
 
 
 def create_columns(
-    imported_bases: List[str], imported_components: List[str]
-) -> List[str]:
+    imported_bases: list[str], imported_components: list[str]
+) -> list[str]:
     base_cols = [to_col(brick, "base") for brick in imported_bases]
     comp_cols = [to_col(brick, "comp") for brick in imported_components]
 
@@ -51,23 +51,21 @@ def create_columns(
 
 
 def create_rows(
-    bases: Set[str], components: Set[str], import_data: dict, imported: List[str]
-) -> List[List[str]]:
+    bases: set[str], components: set[str], import_data: dict, imported: list[str]
+) -> list[list[str]]:
     base_rows = [to_row(b, "base", import_data, imported) for b in sorted(bases)]
     comp_rows = [to_row(c, "comp", import_data, imported) for c in sorted(components)]
 
     return comp_rows + base_rows
 
 
-def find_longest_brick_name(bases: Set[str], components: Set[str]) -> str:
+def find_longest_brick_name(bases: set[str], components: set[str]) -> str:
     bricks = set().union(bases, components)
 
     return max(bricks, key=len)
 
 
-def calculate_brick_column_width(
-    bases: Set[str], components: Set[str]
-) -> Union[int, None]:
+def calculate_brick_column_width(bases: set[str], components: set[str]) -> int | None:
     longest = find_longest_brick_name(bases, components)
 
     return len(longest)
@@ -103,7 +101,7 @@ def print_deps(bricks: dict, import_data: dict, options: dict):
         output.save(table, options, "deps")
 
 
-def calculate_tag(brick: str, bases: Set[str]) -> str:
+def calculate_tag(brick: str, bases: set[str]) -> str:
     return "base" if brick in bases else "comp"
 
 
@@ -146,7 +144,7 @@ def print_brick_deps(brick: str, bricks: dict, brick_deps: dict, options: dict):
 
 
 def print_brick_with_circular_deps(
-    brick: str, deps: Set[str], bricks: dict, padding: Union[tuple, None] = None
+    brick: str, deps: set[str], bricks: dict, padding: tuple | None = None
 ) -> None:
     bases = bricks["bases"]
 

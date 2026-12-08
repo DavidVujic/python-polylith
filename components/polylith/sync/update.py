@@ -2,11 +2,11 @@ import itertools
 import operator
 from functools import reduce
 from pathlib import Path
-from typing import List, Union
 
 import tomlkit
-from polylith import configuration, project, repo
 from tomlkit.toml_document import TOMLDocument
+
+from polylith import configuration, project, repo
 
 
 def to_package(namespace: str, brick: str, brick_path: str, theme: str) -> dict:
@@ -27,10 +27,10 @@ def to_key_value_include(acc: dict, package: dict) -> dict:
     relative_path = package.get("from", "")
     include = Path(relative_path, brick).as_posix()
 
-    return {**acc, **{include: brick}}
+    return {**acc, include: brick}
 
 
-def sort_bricks(bricks: dict) -> List[tuple]:
+def sort_bricks(bricks: dict) -> list[tuple]:
     return sorted(bricks.items(), key=lambda i: i[0])
 
 
@@ -77,7 +77,7 @@ def sort_fn_by_include(data: dict) -> str:
     return data["include"]
 
 
-def to_sorted_packages(packages: List[dict]) -> List[dict]:
+def to_sorted_packages(packages: list[dict]) -> list[dict]:
     sorted_by_brick_type = sorted(packages, key=sort_fn_by_from)
     grouped = itertools.groupby(sorted_by_brick_type, key=sort_fn_by_from)
 
@@ -86,7 +86,7 @@ def to_sorted_packages(packages: List[dict]) -> List[dict]:
     return reduce(operator.iadd, groups, [])
 
 
-def generate_updated_poetry_project(data: TOMLDocument, packages: List[dict]) -> str:
+def generate_updated_poetry_project(data: TOMLDocument, packages: list[dict]) -> str:
     copy = copy_toml_data(data)
 
     if copy["tool"]["poetry"].get("packages") is None:
@@ -100,9 +100,7 @@ def generate_updated_poetry_project(data: TOMLDocument, packages: List[dict]) ->
     return tomlkit.dumps(copy)
 
 
-def generate_updated_project(
-    data: TOMLDocument, packages: List[dict]
-) -> Union[str, None]:
+def generate_updated_project(data: TOMLDocument, packages: list[dict]) -> str | None:
     bricks_to_add: dict = reduce(to_key_value_include, packages, {})
 
     if repo.is_hatch(data):
@@ -122,7 +120,7 @@ def generate_updated_project(
     return None
 
 
-def to_packages(root: Path, namespace: str, diff: dict) -> List[dict]:
+def to_packages(root: Path, namespace: str, diff: dict) -> list[dict]:
     theme = configuration.get_theme_from_config(root)
 
     is_project = diff["is_project"]
@@ -136,7 +134,7 @@ def to_packages(root: Path, namespace: str, diff: dict) -> List[dict]:
     return a + b
 
 
-def rewrite_project_file(path: Path, packages: List[dict]):
+def rewrite_project_file(path: Path, packages: list[dict]):
     fullpath = path / repo.default_toml
     project_toml = project.get_toml(fullpath)
 

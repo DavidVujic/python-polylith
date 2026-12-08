@@ -1,8 +1,9 @@
 import sysconfig
 from pathlib import Path
 
-from polylith import configuration, environment, info, repo
 from typer import Typer
+
+from polylith import configuration, environment, info, repo
 
 app = Typer()
 

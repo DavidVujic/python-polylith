@@ -1,11 +1,10 @@
 from pathlib import Path
-from typing import List, Set
 
 from polylith import check, workspace
 
 
 def get_brick_imports(
-    root: Path, ns: str, bases: Set[str], components: Set[str]
+    root: Path, ns: str, bases: set[str], components: set[str]
 ) -> dict:
     bases_paths = workspace.paths.collect_bases_paths(root, ns, bases)
     comp_paths = workspace.paths.collect_components_paths(root, ns, components)
@@ -23,11 +22,11 @@ def get_brick_imports(
     }
 
 
-def without(key: str, bricks: Set[str]) -> Set[str]:
+def without(key: str, bricks: set[str]) -> set[str]:
     return {b for b in bricks if b != key}
 
 
-def sorted_usings(usings: Set[str], bases: Set[str], components: Set[str]) -> List[str]:
+def sorted_usings(usings: set[str], bases: set[str], components: set[str]) -> list[str]:
     usings_bases = sorted({b for b in usings if b in bases})
     usings_components = sorted({c for c in usings if c in components})
 
@@ -35,16 +34,16 @@ def sorted_usings(usings: Set[str], bases: Set[str], components: Set[str]) -> Li
 
 
 def sorted_used_by(
-    brick: str, bases: Set[str], components: Set[str], import_data: dict
-) -> List[str]:
+    brick: str, bases: set[str], components: set[str], import_data: dict
+) -> list[str]:
     brick_used_by = without(brick, {k for k, v in import_data.items() if brick in v})
 
     return sorted_usings(brick_used_by, bases, components)
 
 
 def sorted_uses(
-    brick: str, bases: Set[str], components: Set[str], import_data: dict
-) -> List[str]:
+    brick: str, bases: set[str], components: set[str], import_data: dict
+) -> list[str]:
     brick_uses = without(brick, import_data.get(brick, set()))
 
     return sorted_usings(brick_uses, bases, components)
@@ -60,7 +59,7 @@ def calculate_brick_deps(brick: str, bricks: dict, import_data: dict) -> dict:
     return {"used_by": brick_used_by, "uses": brick_uses}
 
 
-def find_intersection_for_usings(usings: dict) -> Set[str]:
+def find_intersection_for_usings(usings: dict) -> set[str]:
     uses = set(usings["uses"])
     used_by = set(usings["used_by"])
 

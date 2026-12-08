@@ -1,11 +1,12 @@
 from pathlib import Path
 
-from polylith.interface.collect import get_brick_interface
-from polylith.interface.usage import check_brick_interface_usage, unified_usages
-from polylith.reporting import theme
 from rich.console import Console
 from rich.padding import Padding
 from rich.table import Table
+
+from polylith.interface.collect import get_brick_interface
+from polylith.interface.usage import check_brick_interface_usage, unified_usages
+from polylith.reporting import theme
 
 
 def print_brick_interface(root: Path, ns: str, brick: str, bricks: dict) -> None:

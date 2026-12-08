@@ -1,8 +1,9 @@
 import shutil
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any
 
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
+
 from polylith import parsing, repo, toml
 from polylith.hatch import core
 
@@ -11,7 +12,7 @@ def get_build_section(data: dict) -> dict:
     return data.get("tool", {}).get("hatch", {}).get("build", {})
 
 
-def is_in_path(key: str, paths: List[str]) -> bool:
+def is_in_path(key: str, paths: list[str]) -> bool:
     return any(key.startswith(p) for p in paths)
 
 
@@ -34,14 +35,14 @@ def filtered_bricks(data: dict, version: str) -> dict:
     return bricks
 
 
-def copy_bricks(bricks: dict, work_dir: Path, exclude_patterns: Set[str]) -> List[Path]:
+def copy_bricks(bricks: dict, work_dir: Path, exclude_patterns: set[str]) -> list[Path]:
     return [
         parsing.copy_brick(source, brick, work_dir, exclude_patterns)
         for source, brick in bricks.items()
     ]
 
 
-def rewrite_modules(paths: List[Path], ns: str, top_ns: str) -> None:
+def rewrite_modules(paths: list[Path], ns: str, top_ns: str) -> None:
     for path in paths:
         rewritten_bricks = parsing.rewrite_modules(path, ns, top_ns)
 
@@ -52,7 +53,7 @@ def rewrite_modules(paths: List[Path], ns: str, top_ns: str) -> None:
 class PolylithBricksHook(BuildHookInterface):
     PLUGIN_NAME = "polylith-bricks"
 
-    def initialize(self, version: str, build_data: Dict[str, Any]) -> None:
+    def initialize(self, version: str, build_data: dict[str, Any]) -> None:
         include_key = "force_include"
         root = self.root
         pyproject = Path(f"{root}/{repo.default_toml}")
