@@ -1,9 +1,10 @@
 from pathlib import Path
 
+from rich.console import Console
+
 from polylith import imports, libs, workspace
 from polylith.check import collect
 from polylith.reporting import theme
-from rich.console import Console
 
 
 def _print_imports(bricks: dict, brick_type: str) -> None:

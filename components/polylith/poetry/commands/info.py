@@ -1,10 +1,10 @@
 # ruff: noqa: RUF012
 from pathlib import Path
 
+from poetry.console.commands.command import Command
+
 from polylith import commands, configuration, repo
 from polylith.poetry.commands import command_options
-
-from poetry.console.commands.command import Command
 
 
 class InfoCommand(Command):

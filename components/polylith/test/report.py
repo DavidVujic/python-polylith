@@ -1,7 +1,8 @@
-from polylith import info
-from polylith.reporting import theme
 from rich.console import Console
 from rich.padding import Padding
+
+from polylith import info
+from polylith.reporting import theme
 
 
 def print_report_summary(

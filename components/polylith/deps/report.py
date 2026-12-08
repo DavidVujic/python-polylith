@@ -1,12 +1,13 @@
 from functools import reduce
 from itertools import zip_longest
 
-from polylith import output
-from polylith.reporting import theme
 from rich import box
 from rich.console import Console
 from rich.padding import Padding
 from rich.table import Table
+
+from polylith import output
+from polylith.reporting import theme
 
 
 def to_col(brick: str, tag: str) -> str:

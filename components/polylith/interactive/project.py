@@ -1,11 +1,12 @@
 import difflib
 from pathlib import Path
 
-from polylith import configuration, info, repo, sync
-from polylith.reporting import theme
 from rich.console import Console
 from rich.padding import Padding
 from rich.prompt import Confirm, Prompt
+
+from polylith import configuration, info, repo, sync
+from polylith.reporting import theme
 
 console = Console(theme=theme.poly_theme)
 

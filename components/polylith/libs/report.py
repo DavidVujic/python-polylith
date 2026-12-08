@@ -2,13 +2,14 @@ import difflib
 from operator import itemgetter
 from pathlib import Path
 
-from polylith import output, workspace
-from polylith.libs import grouping
-from polylith.reporting import theme
 from rich import box, markup
 from rich.console import Console
 from rich.padding import Padding
 from rich.table import Table
+
+from polylith import output, workspace
+from polylith.libs import grouping
+from polylith.reporting import theme
 
 
 def get_third_party_imports(root: Path, ns: str, project_data: dict) -> dict:

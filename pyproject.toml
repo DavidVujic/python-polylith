@@ -80,6 +80,9 @@ packages = [
 [tool.pytest.ini_options]
 addopts = "-sv"
 
+[tool.ruff]
+namespace-packages = ["bases/polylith", "components/polylith"]
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

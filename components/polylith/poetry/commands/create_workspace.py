@@ -2,9 +2,9 @@
 from pathlib import Path
 
 from cleo.helpers import option
-from polylith.workspace.create import create_workspace
-
 from poetry.console.commands.command import Command
+
+from polylith.workspace.create import create_workspace
 
 
 class CreateWorkspaceCommand(Command):

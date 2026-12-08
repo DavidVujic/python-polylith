@@ -2,6 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import tomlkit
+
 from polylith.repo.repo import default_toml, is_pep_621_ready
 
 

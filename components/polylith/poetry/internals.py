@@ -1,11 +1,11 @@
 from functools import lru_cache
 from pathlib import Path
 
-from polylith import project
-
 from poetry.factory import Factory
 from poetry.poetry import Poetry
 from poetry.utils.env import EnvManager
+
+from polylith import project
 
 
 def get_project_poetry(path: Path) -> Poetry:

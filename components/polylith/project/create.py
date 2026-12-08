@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import tomlkit
+
 from polylith import configuration, repo
 from polylith.dirs import create_dir
 from polylith.repo import projects_dir

@@ -4,8 +4,9 @@ from functools import reduce
 from pathlib import Path
 
 import tomlkit
-from polylith import configuration, project, repo
 from tomlkit.toml_document import TOMLDocument
+
+from polylith import configuration, project, repo
 
 
 def to_package(namespace: str, brick: str, brick_path: str, theme: str) -> dict:

@@ -3,9 +3,10 @@ from io import StringIO
 from pathlib import Path
 from typing import cast
 
-from polylith.reporting import theme
 from rich.console import Console
 from rich.table import Table
+
+from polylith.reporting import theme
 
 replacements = {"\u2714": "X", "\U0001f448": "<-", "\U0001f449": "->"}
 

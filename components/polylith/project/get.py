@@ -2,6 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import tomlkit
+
 from polylith import configuration, repo, toml
 from polylith.project import templates
 

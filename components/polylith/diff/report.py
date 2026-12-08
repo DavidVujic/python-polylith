@@ -1,12 +1,13 @@
 import operator
 from functools import reduce
 
-from polylith import info
-from polylith.reporting import theme
 from rich import box
 from rich.console import Console
 from rich.padding import Padding
 from rich.table import Table
+
+from polylith import info
+from polylith.reporting import theme
 
 
 def print_diff_details(

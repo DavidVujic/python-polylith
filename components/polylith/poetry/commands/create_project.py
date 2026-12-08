@@ -2,10 +2,10 @@
 from pathlib import Path
 
 from cleo.helpers import option
+from poetry.console.commands.command import Command
+
 from polylith import interactive, project
 from polylith.commands.create import create
-
-from poetry.console.commands.command import Command
 
 command_name = "poly create project"
 

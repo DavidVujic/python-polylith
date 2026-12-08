@@ -1,9 +1,10 @@
 from pathlib import Path
 from typing import Annotated
 
+from typer import Exit, Option, Typer
+
 from polylith import commands, configuration, info, repo
 from polylith.cli import build, create, env, options, test
-from typer import Exit, Option, Typer
 
 app = Typer(no_args_is_help=True)
 

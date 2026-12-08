@@ -1,9 +1,10 @@
-from polylith import output
-from polylith.reporting import theme
 from rich import box
 from rich.console import Console
 from rich.padding import Padding
 from rich.table import Table
+
+from polylith import output
+from polylith.reporting import theme
 
 
 def brick_status(brick, bricks, command: str) -> str:

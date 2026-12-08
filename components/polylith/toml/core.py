@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import tomlkit
+
 from polylith import repo
 
 if sys.version_info < (3, 11):
