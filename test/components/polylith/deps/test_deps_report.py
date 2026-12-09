@@ -11,7 +11,7 @@ def test_to_row_returns_columns_for_all_bricks():
     # the component a imports the component b
     # the component b imports nothing
     collected_import_data = {"x": {"a"}, "a": {"b"}}
-    flattened_imports = set().union(*collected_import_data.values())
+    flattened_imports = sorted(set().union(*collected_import_data.values()))
 
     rows = create_rows(
         bases_in_workspace,

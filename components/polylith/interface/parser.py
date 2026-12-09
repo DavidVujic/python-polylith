@@ -87,7 +87,11 @@ def find_the_all_variable(statement: ast.stmt) -> set[str] | None:
     if not all(is_string_constant(e) for e in statement.value.elts):
         return None
 
-    return {e.value for e in statement.value.elts if isinstance(e, ast.Constant)}
+    return {
+        e.value
+        for e in statement.value.elts
+        if isinstance(e, ast.Constant) and isinstance(e.value, str)
+    }
 
 
 def find_the_all_pointer(statement: ast.stmt) -> str | None:

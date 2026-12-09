@@ -2,6 +2,7 @@ import importlib.metadata
 
 import pytest
 from polylith import distributions
+from polylith.distributions import core as distributions_core
 
 
 class FakeDist:
@@ -9,7 +10,7 @@ class FakeDist:
         self,
         name: str,
         read_text_data: str | None = None,
-        files: list[importlib.metadata.PathDistribution] | None = None,
+        files: list[importlib.metadata.PackagePath] | None = None,
     ):
         self.read_text_data = read_text_data
         self.metadata = {"name": name}
@@ -22,7 +23,7 @@ class FakeDist:
 @pytest.fixture
 def setup():
     distributions.caching.clear()
-    distributions.core.package_distributions_from_importlib.cache_clear()
+    distributions_core.package_distributions_from_importlib.cache_clear()
 
 
 def test_distribution_packages():
@@ -92,7 +93,7 @@ def test_parse_package_name_from_dist_requires():
     }
 
     for k, v in expected.items():
-        assert k == distributions.core.parse_sub_package_name(v)
+        assert k == distributions_core.parse_sub_package_name(v)
 
 
 def test_distribution_sub_packages():
@@ -123,11 +124,11 @@ def test_package_distributions_returning_top_namespace(setup, monkeypatch):
     }
 
     monkeypatch.setattr(
-        distributions.core.importlib.metadata,
+        distributions_core.importlib.metadata,
         "packages_distributions",
         lambda: fake_dists,
     )
 
-    res = distributions.core.get_packages_distributions(fake_project_deps)
+    res = distributions_core.get_packages_distributions(fake_project_deps)
 
     assert res == {"google", "opentelemetry", "something"}
