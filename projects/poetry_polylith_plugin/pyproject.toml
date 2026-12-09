@@ -1,6 +1,6 @@
 [project]
 name = "poetry-polylith-plugin"
-version = "1.61.1"
+version = "1.61.2"
 description = "A Poetry plugin that adds tooling support for the Polylith Architecture"
 authors = [{ name = "David Vujic" }]
 readme = "README.md"
