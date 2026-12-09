@@ -74,6 +74,20 @@ def attribute_expr_to_parts(expr: ast.AST) -> list[str]:
     return []
 
 
+def get_string_constants(statement: ast.Assign) -> set[str] | None:
+    if not isinstance(statement.value, (ast.List, ast.Tuple)):
+        return None
+
+    if not all(is_string_constant(e) for e in statement.value.elts):
+        return None
+
+    return {
+        e.value
+        for e in statement.value.elts
+        if isinstance(e, ast.Constant) and isinstance(e.value, str)
+    }
+
+
 def find_the_all_variable(statement: ast.stmt) -> set[str] | None:
     if not isinstance(statement, ast.Assign):
         return None
@@ -81,13 +95,7 @@ def find_the_all_variable(statement: ast.stmt) -> set[str] | None:
     if not any(is_the_all_statement(t) for t in statement.targets):
         return None
 
-    if not isinstance(statement.value, (ast.List, ast.Tuple)):
-        return None
-
-    if not all(is_string_constant(e) for e in statement.value.elts):
-        return None
-
-    return {e.value for e in statement.value.elts if isinstance(e, ast.Constant)}
+    return get_string_constants(statement)
 
 
 def find_the_all_pointer(statement: ast.stmt) -> str | None:

@@ -5,8 +5,9 @@ from pathlib import Path
 from polylith.imports.parser import extract_imports, find_files, parse_module
 
 WRAPPER_NODES = (ast.Await, ast.Expr, ast.NamedExpr, ast.Starred, ast.Subscript)
-FN_NODES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)
-SYMBOLS = (*FN_NODES, ast.ClassDef)
+FN_SYMBOLS = (ast.FunctionDef, ast.AsyncFunctionDef)
+FN_NODES = (*FN_SYMBOLS, ast.Lambda)
+SYMBOLS = (*FN_SYMBOLS, ast.ClassDef)
 
 
 def extract_api_part(path: str) -> str:

@@ -18,7 +18,7 @@ dev-mode-dirs = ["../../components", "../../bases"]
 
 
 def test_filtered_bricks():
-    data = tomlkit.loads(project_toml)
+    data = tomlkit.loads(project_toml).unwrap()
 
     expected = data["tool"]["polylith"]["bricks"]
 
@@ -30,7 +30,7 @@ def test_filtered_bricks():
 
 
 def test_filtered_bricks_in_project_with_dev_mode_dirs():
-    data = tomlkit.loads(project_toml_dev_mode)
+    data = tomlkit.loads(project_toml_dev_mode).unwrap()
 
     expected = data["tool"]["polylith"]["bricks"]
 

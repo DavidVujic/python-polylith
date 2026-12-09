@@ -20,6 +20,11 @@ def setup_command():
     if not dev_project:
         return
 
-    env_dir = Path(sysconfig.get_paths().get("purelib"))
+    p = sysconfig.get_paths().get("purelib")
+
+    if not p:
+        return
+
+    env_dir = Path(p)
 
     environment.add_paths(dev_project, env_dir, root)

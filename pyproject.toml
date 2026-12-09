@@ -18,10 +18,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "mypy",
     "pytest",
     "types-pyyaml",
-    "ruff"
+    "ruff",
+    "ty",
 ]
 
 [project.urls]

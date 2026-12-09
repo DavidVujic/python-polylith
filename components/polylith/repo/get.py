@@ -26,7 +26,7 @@ def get_authors(path: Path) -> str:
 
 
 def get_python_version(path: Path) -> str:
-    data: dict = get_pyproject_data(path)
+    data = get_pyproject_data(path).unwrap()
 
     if is_pep_621_ready(data):
         return data["project"].get("requires-python", "")

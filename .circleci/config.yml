@@ -16,7 +16,7 @@ jobs:
             python --version
             poetry run ruff check
             poetry run ruff format --check
-            poetry run mypy .
+            poetry run ty check
             poetry run pytest
           name: Linting and testing
 

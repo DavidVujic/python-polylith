@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import tomlkit
+from tomlkit.exceptions import ParseError
 
 from polylith import repo
 
@@ -213,5 +214,5 @@ def load_toml(path: Path) -> dict:
     with open(path, "rb") as f:
         try:
             return tomllib.load(f)
-        except tomlkit.exceptions.ParseError as e:
+        except ParseError as e:
             raise ValueError(f"Failed loading {path}: {e!r}") from e

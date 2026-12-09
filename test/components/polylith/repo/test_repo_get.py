@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import tomlkit
-from polylith import repo
+from polylith.repo import get as repo_get
 
 poetry_toml = """\
 [tool.poetry]
@@ -43,39 +43,39 @@ path = Path.cwd()
 def test_get_metadata_section():
     expected = {"name": "hello world"}
 
-    assert repo.get.get_metadata_section({"project": expected}) == expected
-    assert repo.get.get_metadata_section({"tool": {"poetry": expected}}) == expected
+    assert repo_get.get_metadata_section({"project": expected}) == expected
+    assert repo_get.get_metadata_section({"tool": {"poetry": expected}}) == expected
 
 
 def test_get_authors_for_poetry_toml(monkeypatch):
     expected = '["Unit Test"]'
     data = poetry_toml.format(authors=expected)
 
-    monkeypatch.setattr(repo.get, "get_pyproject_data", lambda _: tomlkit.loads(data))
+    monkeypatch.setattr(repo_get, "get_pyproject_data", lambda _: tomlkit.loads(data))
 
-    assert repo.get.get_authors(path) == expected
+    assert repo_get.get_authors(path) == expected
 
 
 def test_get_authors_for_pep_621_compliant_toml(monkeypatch):
     authors = '[{name = "Unit Test", email = "the-email"}]'
     data = pep_621_toml.format(authors=authors)
 
-    monkeypatch.setattr(repo.get, "get_pyproject_data", lambda _: tomlkit.loads(data))
+    monkeypatch.setattr(repo_get, "get_pyproject_data", lambda _: tomlkit.loads(data))
 
-    assert repo.get.get_authors(path) == authors
+    assert repo_get.get_authors(path) == authors
 
 
 def test_get_python_version_for_poetry_toml(monkeypatch):
     data = pep_621_toml.format(authors=[])
 
-    monkeypatch.setattr(repo.get, "get_pyproject_data", lambda _: tomlkit.loads(data))
+    monkeypatch.setattr(repo_get, "get_pyproject_data", lambda _: tomlkit.loads(data))
 
-    assert repo.get.get_python_version(path) == "^3.8"
+    assert repo_get.get_python_version(path) == "^3.8"
 
 
 def test_get_python_version_for_pep_621_compliant_toml(monkeypatch):
     data = pep_621_toml.format(authors=[])
 
-    monkeypatch.setattr(repo.get, "get_pyproject_data", lambda _: tomlkit.loads(data))
+    monkeypatch.setattr(repo_get, "get_pyproject_data", lambda _: tomlkit.loads(data))
 
-    assert repo.get.get_python_version(path) == "^3.8"
+    assert repo_get.get_python_version(path) == "^3.8"
